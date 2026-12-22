@@ -165,6 +165,18 @@
                       "name": "learnMoreAbout",
                       "widget": "string",
                       "required": false
+                    },
+                    {
+                      "label": "Lead",
+                      "name": "lead",
+                      "widget": "text",
+                      "required": false
+                    },
+                    {
+                      "label": "Others",
+                      "name": "others",
+                      "widget": "string",
+                      "required": false
                     }
                   ]
                 },
@@ -385,6 +397,59 @@
                       "name": "title",
                       "widget": "string",
                       "required": false
+                    }
+                  ]
+                },
+                {
+                  "label": "First Steps",
+                  "name": "firstSteps",
+                  "widget": "object",
+                  "required": false,
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "label": "Title",
+                      "name": "title",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "label": "Intro",
+                      "name": "intro",
+                      "widget": "text",
+                      "required": false
+                    },
+                    {
+                      "label": "Items",
+                      "name": "items",
+                      "widget": "list",
+                      "required": false,
+                      "fields": [
+                        {
+                          "label": "Q",
+                          "name": "q",
+                          "widget": "string",
+                          "required": false
+                        },
+                        {
+                          "label": "A",
+                          "name": "a",
+                          "widget": "text",
+                          "required": false
+                        },
+                        {
+                          "label": "Link",
+                          "name": "link",
+                          "widget": "string",
+                          "required": false
+                        },
+                        {
+                          "label": "To",
+                          "name": "to",
+                          "widget": "string",
+                          "required": false
+                        }
+                      ]
                     }
                   ]
                 }
@@ -3552,6 +3617,18 @@
                       "name": "learnMoreAbout",
                       "widget": "string",
                       "required": false
+                    },
+                    {
+                      "label": "Lead",
+                      "name": "lead",
+                      "widget": "text",
+                      "required": false
+                    },
+                    {
+                      "label": "Others",
+                      "name": "others",
+                      "widget": "string",
+                      "required": false
                     }
                   ]
                 },
@@ -3772,6 +3849,59 @@
                       "name": "title",
                       "widget": "string",
                       "required": false
+                    }
+                  ]
+                },
+                {
+                  "label": "First Steps",
+                  "name": "firstSteps",
+                  "widget": "object",
+                  "required": false,
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "label": "Title",
+                      "name": "title",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "label": "Intro",
+                      "name": "intro",
+                      "widget": "text",
+                      "required": false
+                    },
+                    {
+                      "label": "Items",
+                      "name": "items",
+                      "widget": "list",
+                      "required": false,
+                      "fields": [
+                        {
+                          "label": "Q",
+                          "name": "q",
+                          "widget": "string",
+                          "required": false
+                        },
+                        {
+                          "label": "A",
+                          "name": "a",
+                          "widget": "text",
+                          "required": false
+                        },
+                        {
+                          "label": "Link",
+                          "name": "link",
+                          "widget": "string",
+                          "required": false
+                        },
+                        {
+                          "label": "To",
+                          "name": "to",
+                          "widget": "string",
+                          "required": false
+                        }
+                      ]
                     }
                   ]
                 }

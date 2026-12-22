@@ -52,6 +52,6 @@ No Maneda Design Studios, os desenhos nunca são o ponto de partida. Não começ
 
 É esse entendimento que dá sentido ao segundo conjunto. Quando o projeto executivo é desenhado pelo mesmo estúdio que ouviu você e resolveu o projeto com você, a intenção chega intacta do primeiro croqui ao último detalhe. As alturas de peitoril, as aberturas, as transições e as proporções do projeto executivo são as mesmas que você aprovou, porque foram decididas por um motivo que vocês discutiram.
 
-O fundador do estúdio, Manolo Castañeda, trabalha com projeto residencial desde antes de 2014, tem formação em arquitetura nos Estados Unidos e no Brasil e cresceu acompanhando o trabalho do pai em projetos residenciais. Essa trajetória define a forma de trabalhar do estúdio: cuidado com as decisões, clareza sobre os limites e presença em todo o caminho, do conceito aos desenhos que o seu construtor vai usar.
+O fundador do estúdio, Manolo Castañeda, trabalha com projeto residencial desde antes de 2014 e tem formação em arquitetura nos Estados Unidos e no Brasil. Essa trajetória define a forma de trabalhar do estúdio: cuidado com as decisões, clareza sobre os limites e presença em todo o caminho, do conceito aos desenhos que o seu construtor vai usar.
 
 O processo está descrito etapa por etapa em [Nossa abordagem](/pt/processo/), e o escopo de cada serviço está na [página de serviços](/pt/servicos/). Se você está planejando uma casa nova, uma ampliação ou uma reforma, o primeiro passo é uma conversa sobre a sua história e o seu terreno. [Solicite uma consulta](/pt/contato/).

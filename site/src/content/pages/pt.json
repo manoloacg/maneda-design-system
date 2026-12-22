@@ -33,9 +33,11 @@
     },
     "services": {
       "label": "Serviços",
-      "title": "Cinco serviços, na ordem em que um projeto os usa.",
+      "title": "O projeto completo da sua casa.",
       "learnMore": "Saiba mais",
-      "learnMoreAbout": "sobre"
+      "learnMoreAbout": "sobre",
+      "lead": "Um só designer, da primeira análise do terreno aos desenhos que o construtor usa. Começamos pelo jeito como a sua família vive e desenhamos a planta em torno disso.",
+      "others": "Outras formas de trabalhar com o estúdio"
     },
     "work": {
       "label": "Trabalhos selecionados",
@@ -112,6 +114,36 @@
     "voices": {
       "label": "Palavras de clientes",
       "title": "O que dizem os clientes."
+    },
+    "firstSteps": {
+      "title": "Não sabe por onde começar?",
+      "intro": "Se esta é a primeira casa que você constrói, estas perguntas são justas. Você não precisa virar especialista em obra. Precisa de alguém do seu lado que explique cada etapa.",
+      "items": [
+        {
+          "q": "Qual é o primeiro passo?",
+          "a": "Comece pelo terreno e pelo orçamento. A análise de terreno mostra o que o lote permite antes de alguém desenhar uma planta.",
+          "link": "Ver a análise de terreno",
+          "to": "site-analysis"
+        },
+        {
+          "q": "Quanto custa o projeto?",
+          "a": "Você recebe um honorário fixo por escrito, definido por fase, antes de o trabalho começar. Sem adivinhar no meio do caminho.",
+          "link": "Leia quanto custa projetar na Flórida",
+          "to": "what-does-it-cost-to-design-a-house-in-florida"
+        },
+        {
+          "q": "E se a aprovação travar?",
+          "a": "Conferimos os desenhos com o código de obras antes do envio e ajudamos a responder aos comentários que voltarem.",
+          "link": "Ver nossa abordagem",
+          "to": "process"
+        },
+        {
+          "q": "Com quem vamos falar?",
+          "a": "Você trabalha diretamente com Manolo, que coordena os desenhos com o seu engenheiro e explica cada decisão em palavras simples.",
+          "link": "Conheça Manolo",
+          "to": "about"
+        }
+      ]
     }
   },
   "services": {
@@ -121,8 +153,8 @@
     },
     "hero": {
       "label": "Serviços",
-      "title": "Primeiro o projeto. Depois os desenhos.",
-      "intro": "Projeto de casas novas, ampliações, reformas, desenvolvimento do projeto e projeto executivo, em cinco serviços na ordem em que um projeto os usa. O projeto residencial vem primeiro. O serviço completo vem por último e leva o projeto do estudo preliminar ao projeto executivo e ao alvará, com licitação e administração da obra se você quiser."
+      "title": "Primeiro o lar. Depois os desenhos.",
+      "intro": "O serviço principal é o projeto completo da casa, da primeira análise do terreno ao projeto executivo e ao alvará. Se você precisa só de uma parte, como projeto residencial, interiores, análise de terreno ou consultoria, pode começar por ela."
     },
     "labels": {
       "included": "O que está incluído",
@@ -557,7 +589,7 @@
   "about": {
     "meta": {
       "title": "Designer Residencial em Orlando | Maneda Design Studios",
-      "description": "Manolo Castaneda, designer residencial em Apopka e Orlando. Mais de 10 anos em projetos multifamiliares, comerciais e residenciais. Fala português e inglês."
+      "description": "Manolo Castaneda, designer residencial em Orlando. Mais de 10 anos de experiência, com formação nos EUA e no Brasil. Atende em português e inglês."
     },
     "hero": {
       "label": "Sobre",
@@ -566,39 +598,39 @@
       "portraitAlt": "Retrato de Manolo Castaneda, Designer Residencial."
     },
     "story": [
-      "Manolo Castaneda é o fundador do Maneda Design Studios, um estúdio de projeto residencial em Orlando, Flórida. Uma casa deve ter a sua essência, e isso começa por ouvir.",
-      "Não começamos pelos ambientes. Começamos pelas pessoas que vão viver neles. O trabalho do estúdio é entender a sua história, as suas necessidades e a sua forma de viver, e transformar isso em uma casa bem pensada, do primeiro croqui aos desenhos."
+      "Projeto casas em torno das pessoas que vão viver nelas. Antes de desenhar uma parede, pergunto como a família vive. Quem acorda primeiro? Onde ficam as mochilas? Onde as visitas dormem?",
+      "Fundei o Maneda Design Studios em Orlando, Flórida, para fazer esse trabalho."
     ],
     "sections": [
       {
-        "label": "Onde começou",
-        "title": "Uma vida em torno de casas.",
-        "paragraphs": [
-          "Manolo trabalha na área desde antes de 2014. Cresceu acompanhando o pai, arquiteto residencial, no trabalho. Desde então, o trabalho dele inclui projetos multifamiliares, comerciais e residenciais.",
-          "Projetos grandes ensinam hábitos que valem também para uma casa: desenhos que concordam entre si, decisões registradas por escrito no momento em que são tomadas e dúvidas de código resolvidas antes de chegarem ao analista da prefeitura. O Maneda Design Studios leva esses hábitos ao projeto residencial, em uma escala em que o proprietário conversa diretamente com quem desenha o projeto."
-        ]
-      },
-      {
-        "label": "Entre dois países",
+        "label": "Dois países",
         "title": "Formado nos Estados Unidos e no Brasil.",
         "paragraphs": [
-          "Manolo concluiu a formação em arquitetura nos Estados Unidos em 2019 e no Brasil em 2020, com diplomas pelo NJIT, o New Jersey Institute of Technology, e pela Universidade Católica de Brasília. Trabalhar entre os dois países significou conhecer sistemas construtivos diferentes e formas diferentes de conduzir um projeto.",
-          "Nos Estados Unidos, o trabalho dele é de projeto residencial."
+          "Concluí a formação em arquitetura no NJIT, o New Jersey Institute of Technology, em 2019, e na Universidade Católica de Brasília em 2020.",
+          "Sei o que é aprender do zero as regras de um país novo. Por isso eu as explico. Você pode fazer o projeto inteiro em português ou em inglês. Os desenhos para aprovação são em inglês, e eu passo por eles com você, folha por folha."
         ]
       },
       {
-        "label": "Idioma",
-        "title": "Projeto em português ou em inglês.",
+        "label": "Experiência",
+        "title": "O que os prédios maiores me ensinaram.",
         "paragraphs": [
-          "Famílias brasileiras que vão construir ou reformar uma casa podem fazer o projeto inteiro em português: a primeira conversa, as revisões do projeto e a explicação clara do que o condado ou a prefeitura vão pedir. Os desenhos para aprovação são preparados em inglês para o departamento de obras, e Manolo explica cada folha em português, para que nada no conjunto seja surpresa.",
-          "Clientes que falam inglês têm o mesmo processo e os mesmos desenhos. As reuniões são virtuais ou no seu terreno."
+          "Por anos trabalhei em condomínios, lojas e prédios institucionais. Eles me ensinaram como projetos grandes são aprovados: desenhos que concordam entre si, decisões por escrito e dúvidas de código resolvidas antes de o analista perguntar.",
+          "Aprendi muito. Mas sentia falta das pessoas que iam morar ali de verdade."
+        ]
+      },
+      {
+        "label": "Por que casas",
+        "title": "Então eu me tornei pai.",
+        "paragraphs": [
+          "Passei a ver uma casa pelo que acontece nela: onde a criança brinca, onde a família come, o que se vê da cozinha. Foi esse o trabalho que escolhi.",
+          "Lares, não apenas casas."
         ]
       },
       {
         "label": "O estúdio",
         "title": "Como o Maneda Design Studios trabalha.",
         "paragraphs": [
-          "O projeto começa por ouvir. Os clientes trabalham diretamente com Manolo, da primeira conversa ao conjunto final de desenhos. Os projetos são feitos em etapas, cada uma com escopo escrito e honorário fixo, para que você sempre saiba o que vem a seguir.",
+          "Você trabalha diretamente comigo, da primeira conversa ao conjunto final de desenhos. Os projetos são feitos em etapas, cada uma com escopo escrito e honorário fixo, para que você sempre saiba o que vem a seguir. Nos Estados Unidos, o meu trabalho é de projeto residencial.",
           "Com sede na região de Orlando, o estúdio atende toda a Flórida Central, de Orlando e Winter Park a Lake Nona, Mount Dora e Ocala, e também outros estados quando o trabalho pode ser feito a partir de levantamentos, fotos e reuniões virtuais. The View, na seção de trabalhos, é um exemplo. Cada jurisdição tem as próprias regras, então todo projeto começa confirmando o código local, o zoneamento e o que o departamento de obras vai pedir.",
           "Como o trabalho se desenrola está na página Nossa abordagem. Os serviços estão na página de serviços."
         ],

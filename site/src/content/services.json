@@ -2,6 +2,35 @@
   "_help": "The five public services, in display order. Prices come from pricing.json through the 'pricing' field.",
   "services": [
     {
+      "id": "full-design",
+      "pricing": "quoted",
+      "title": {
+        "en": "Full-service design",
+        "pt": "Serviço completo de projeto"
+      },
+      "summary": {
+        "en": "The complete path in one agreement: predesign through construction documents and permitting, with bidding and construction administration if you want them.",
+        "pt": "O caminho completo em um único contrato: do estudo preliminar ao projeto executivo e ao alvará, com licitação e administração da obra se você quiser."
+      },
+      "short": {
+        "en": "Full service",
+        "pt": "Serviço completo"
+      },
+      "related": {
+        "projects": [
+          "ohio-residence",
+          "wood-shop"
+        ],
+        "articles": [
+          "architect-or-residential-designer",
+          "how-long-do-permit-drawings-take-in-orange-county-fl",
+          "what-does-it-cost-to-design-a-house-in-florida",
+          "how-a-design-project-runs",
+          "design-drawings-and-construction-documents"
+        ]
+      }
+    },
+    {
       "id": "residential-design",
       "pricing": "quoted",
       "title": {
@@ -92,35 +121,6 @@
         "projects": [],
         "articles": [
           "what-does-it-cost-to-design-a-house-in-florida"
-        ]
-      }
-    },
-    {
-      "id": "full-design",
-      "pricing": "quoted",
-      "title": {
-        "en": "Full-service design",
-        "pt": "Serviço completo de projeto"
-      },
-      "summary": {
-        "en": "The complete path in one agreement: predesign through construction documents and permitting, with bidding and construction administration if you want them.",
-        "pt": "O caminho completo em um único contrato: do estudo preliminar ao projeto executivo e ao alvará, com licitação e administração da obra se você quiser."
-      },
-      "short": {
-        "en": "Full service",
-        "pt": "Serviço completo"
-      },
-      "related": {
-        "projects": [
-          "ohio-residence",
-          "wood-shop"
-        ],
-        "articles": [
-          "architect-or-residential-designer",
-          "how-long-do-permit-drawings-take-in-orange-county-fl",
-          "what-does-it-cost-to-design-a-house-in-florida",
-          "how-a-design-project-runs",
-          "design-drawings-and-construction-documents"
         ]
       }
     }

@@ -33,9 +33,11 @@
     },
     "services": {
       "label": "Services",
-      "title": "Five services, in the order a project needs them.",
+      "title": "The complete custom home.",
       "learnMore": "Read more",
-      "learnMoreAbout": "about"
+      "learnMoreAbout": "about",
+      "lead": "One designer from the first look at your lot to the drawings your builder uses. We start with how your family lives, then draw the plan around it.",
+      "others": "Other ways to work together"
     },
     "work": {
       "label": "Selected work",
@@ -112,6 +114,36 @@
     "voices": {
       "label": "Client words",
       "title": "What clients say."
+    },
+    "firstSteps": {
+      "title": "Not sure where to start?",
+      "intro": "If this is the first home you build, these are fair questions. You do not need to become a construction expert. You need someone on your side who explains each step.",
+      "items": [
+        {
+          "q": "What is the first step?",
+          "a": "Start with the lot and the budget. A site analysis tells you what the land allows before anyone draws a plan.",
+          "link": "See the site analysis",
+          "to": "site-analysis"
+        },
+        {
+          "q": "What will the design cost?",
+          "a": "You get a written fixed fee, set by phase, before work starts. No guessing halfway through.",
+          "link": "Read what design costs in Florida",
+          "to": "what-does-it-cost-to-design-a-house-in-florida"
+        },
+        {
+          "q": "What if the permit gets stuck?",
+          "a": "We check the drawings against the building code before they are submitted, and we help answer the comments that come back.",
+          "link": "See our approach",
+          "to": "process"
+        },
+        {
+          "q": "Who will we talk to?",
+          "a": "You work directly with Manolo, who coordinates the drawings with your engineer and explains each decision in plain language.",
+          "link": "Meet Manolo",
+          "to": "about"
+        }
+      ]
     }
   },
   "services": {
@@ -121,8 +153,8 @@
     },
     "hero": {
       "label": "Services",
-      "title": "Design first. Drawings follow.",
-      "intro": "New residential design, home additions, home renovations, design development, and construction documents, in five services listed in the order a project uses them. Residential design leads. The full service comes last, taking a project from design through construction documents and permitting, with bidding and construction administration if you want them."
+      "title": "Homes first. Drawings follow.",
+      "intro": "The main service is the complete custom home, from the first look at your lot through construction documents and permitting. If you need only one part, such as residential design, interiors, a site analysis, or a consultation, you can start there."
     },
     "labels": {
       "included": "What is included",
@@ -557,7 +589,7 @@
   "about": {
     "meta": {
       "title": "Residential Designer in Orlando | Maneda Design Studios",
-      "description": "Manolo Castaneda, residential designer in Apopka and Orlando. 10+ years in multifamily, retail and residential work. Bilingual in English and Portuguese."
+      "description": "Manolo Castaneda, residential designer in Orlando. 10+ years of experience, educated in the US and Brazil. Works in English and Portuguese."
     },
     "hero": {
       "label": "About",
@@ -566,39 +598,39 @@
       "portraitAlt": "Portrait of Manolo Castaneda, Residential Designer."
     },
     "story": [
-      "Manolo Castaneda is the founder of Maneda Design Studios, a residential design studio in Orlando, Florida. A home should feel like you, and that starts with listening.",
-      "We don't start with rooms. We start with the people who will live in them. The studio's work is to understand your story, your needs, and the way you live, and to turn that into a well-thought-out home, from the first sketch to the drawings."
+      "I design homes around the people who will live in them. Before I draw a wall, I ask how the family lives. Who wakes up first? Where do the backpacks land? Where do guests sleep when they visit?",
+      "I founded Maneda Design Studios in Orlando, Florida, to do that work."
     ],
     "sections": [
       {
-        "label": "Where it began",
-        "title": "A life around homes.",
-        "paragraphs": [
-          "Manolo has worked in the field since before 2014. He grew up watching his father, a residential architect, at work. His work since has covered multifamily, retail and residential projects.",
-          "Larger projects teach habits that matter just as much on a house: drawings that agree with each other, decisions written down when they are made, and code questions answered before they reach the plans reviewer. Maneda Design Studios brings those habits to residential work, at a scale where the owner talks directly with the person drawing the project."
-        ]
-      },
-      {
-        "label": "Between two countries",
+        "label": "Two countries",
         "title": "Trained in the United States and Brazil.",
         "paragraphs": [
-          "Manolo completed his architecture education in the United States in 2019 and in Brazil in 2020, with degrees from NJIT, the New Jersey Institute of Technology, and from Universidade Católica de Brasília. Working between the two countries has meant seeing different building systems and different ways of running a project.",
-          "In the United States, his work is residential design."
+          "I completed my architecture education at NJIT, the New Jersey Institute of Technology, in 2019, and at Universidade Católica de Brasília in 2020.",
+          "I know what it is to learn a new country's rules from zero. That is why I explain them. You can do the whole project in English or in Portuguese. Permit drawings are in English, and I go through them with you sheet by sheet."
         ]
       },
       {
-        "label": "Language",
-        "title": "Design in English or Portuguese.",
+        "label": "Experience",
+        "title": "What larger buildings taught me.",
         "paragraphs": [
-          "Brazilian families building or renovating a home can go through the whole project in Portuguese: the first call, the design reviews, and the plain explanation of what the county or city will ask for. Permit drawings are prepared in English for the building department, and Manolo explains them in Portuguese, sheet by sheet, so nothing in the set is a surprise.",
-          "English-speaking clients get the same process and the same drawings. Meetings are virtual or at your site."
+          "For years I worked on condominiums, stores and institutional buildings. They taught me how large projects get approved: drawings that agree with each other, decisions in writing, and code questions answered before the plans reviewer asks.",
+          "I learned a lot. But I missed the people who would actually live there."
+        ]
+      },
+      {
+        "label": "Why homes",
+        "title": "Then I became a father.",
+        "paragraphs": [
+          "I started to see a house by what happens in it: where a child plays, where the family eats, what you can see from the kitchen. That is the work I chose.",
+          "Homes, not houses."
         ]
       },
       {
         "label": "The studio",
         "title": "How Maneda Design Studios works.",
         "paragraphs": [
-          "The design starts with listening. Clients work directly with Manolo, from the first conversation to the final set of drawings. Projects run in steps, each with a written scope and a fixed fee, so you always know what comes next.",
+          "You work directly with me, from the first conversation to the final set of drawings. Projects run in steps, each with a written scope and a fixed fee, so you always know what comes next. In the United States, my work is residential design.",
           "Based in the Orlando area, the studio works across Central Florida, from Orlando and Winter Park to Lake Nona, Mount Dora and Ocala, and on projects in other states when the work can be done from surveys, photos and virtual meetings. The View, in the work section, is one of them. Every jurisdiction has its own rules, so each project starts by confirming the local code, the zoning, and what the building department will ask to see.",
           "How the work unfolds is on the Our Approach page. The services are on the services page."
         ],
