@@ -17,7 +17,7 @@ heroImage: ../../../assets/hero-home.jpg
 cardImage: ../../../assets/hero-home.jpg
 heroAlt: Renderização de The View, uma residência branca de três níveis com ala em pedra e garagem para três carros, Ohio
 brief: O nome faz referência à vista. A propriedade já foi um pomar de macieiras, e a casa se abre para árvores e colinas. A família gosta de receber, então o projeto começou por como eles se reúnem, como descansam e onde podem se recolher. Eles queriam uma casa moderna que se encaixasse em um cenário rural sem virar uma casa de fazenda, com planta aberta e conectada, exterior claro com detalhes em pedra cinza ou preta e um nível inferior com saída para o terreno.
-context: O terreno oferece vistas para árvores e colinas, luz natural e uma privacidade que vem da topografia. A casa é posicionada para aproveitar isso. O terreno é em Ohio, então o projeto segue o código de Ohio. Os desenhos são mostrados como emitidos para revisão, não para construção. Os desenhos estruturais são de um engenheiro licenciado de Ohio, coordenado separadamente.
+context: O terreno oferece vistas para árvores e colinas, luz natural e uma privacidade que vem da topografia. A casa é posicionada para aproveitar isso. O terreno é em Ohio, então o projeto segue o código de Ohio. Os desenhos mostrados aqui são do conjunto de revisão, não do conjunto de obra. Os desenhos estruturais são de um engenheiro licenciado de Ohio, coordenado separadamente.
 moves:
 - title: Uma sala de estar feita para receber
   text: A sala de estar é o centro da casa. Tem pé-direito duplo e se abre para a cozinha e para a varanda de três estações, então uma reunião pode se espalhar pelos três espaços sem que ninguém perca a conversa.
@@ -73,8 +73,8 @@ sheets:
   alt: Elevações esquerda e direita da residência em Ohio, em terreno inclinado
   caption: Elevações esquerda e direita
 outcomeTitle: Situação atual
-outcome: The View está em desenvolvimento e em aprovação. O conjunto de desenhos está marcado como Emitido para revisão (Não para construção) e segue o código de Ohio. A casa não foi construída.
-heroCaption: The View, a partir do projeto. Uma renderização, não uma fotografia. A casa não foi construída.
+outcome: A obra começou. Os desenhos desta página são do conjunto anterior, marcado como Emitido para revisão (Não para construção).
+heroCaption: The View, a partir do projeto. Uma renderização, não uma fotografia. A casa está em construção.
 movesTitle: Como a família moldou o projeto
 movesIntro: Uma casa deste tamanho ainda precisa ser equilibrada e acolhedora. O trabalho foi manter os volumes em harmonia entre si e com as vistas dos fundos, e deixar que a forma como a família vive decidisse cada ambiente.
 ---

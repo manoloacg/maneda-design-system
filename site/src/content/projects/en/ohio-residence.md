@@ -17,7 +17,7 @@ heroImage: ../../../assets/hero-home.jpg
 cardImage: ../../../assets/hero-home.jpg
 heroAlt: Rendering of The View, a white three-level residence with a stone wing and three-car garage, Ohio
 brief: The name refers to the view. The property was once an apple orchard, and the house looks out over trees and hills. The family likes to host, so the design started with how they gather, how they relax, and where they can step away. They wanted a modern house that reads right in a rural setting without turning into a farmhouse, with an open, connected plan, a light exterior with gray or black stone accents, and a finished walkout level.
-context: The lot offers views toward trees and hills, natural light, and privacy that comes from the topography. The house is placed to take advantage of that. The site is in Ohio, so the design follows Ohio code. The drawings are shown as issued for review, not for construction. Structural drawings are by a licensed Ohio engineer, coordinated separately.
+context: The lot offers views toward trees and hills, natural light, and privacy that comes from the topography. The house is placed to take advantage of that. The site is in Ohio, so the design follows Ohio code. The drawings shown here are the review set, not the construction set. Structural drawings are by a licensed Ohio engineer, coordinated separately.
 moves:
 - title: A great room built for hosting
   text: The great room is the center of the house. It is two stories tall and opens to the kitchen and to the three-season room, so a gathering can spread across all three without anyone losing the conversation.
@@ -73,8 +73,8 @@ sheets:
   alt: Left and right elevations of the Ohio residence on a sloping site
   caption: Left and right elevations
 outcomeTitle: Status
-outcome: The View is under development and approval. The drawing set is marked Issued for Review (Not for Construction) and follows Ohio code. The house has not been built.
-heroCaption: The View, from the project design. A rendering, not a photograph. The house has not been built.
+outcome: Construction has started. The drawings on this page are from the earlier review set, marked Issued for Review (Not for Construction).
+heroCaption: The View, from the project design. A rendering, not a photograph. The house is under construction.
 movesTitle: How the family shaped the design
 movesIntro: A house this large still has to feel balanced and warm. The work was to keep the volumes in harmony with each other and with the views at the back, and to let the way the family lives decide each room.
 ---
