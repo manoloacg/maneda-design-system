@@ -1,4 +1,6 @@
 ---
+import PhotoHero from './PhotoHero.astro';
+import heroPhoto from '../assets/view-kitchen-great-room.webp';
 import Section from './Section.astro';
 import Button from './Button.astro';
 import GuideLink from './GuideLink.astro';
@@ -61,7 +63,9 @@ const priceRow = 'flex items-baseline justify-between gap-6 border-t border-[var
 const priceFig = 'font-[family-name:var(--font-display)] text-[1.6rem] leading-none';
 ---
 
-<Section titleTag="h1" label={page.hero.label} title={page.hero.title} intro={page.hero.intro}>
+<PhotoHero image={heroPhoto} alt={page.hero.alt} label={page.hero.label} title={page.hero.title} intro={page.hero.intro} caption={page.hero.caption} position="object-[50%_38%]" class="pb-12 md:pb-16" />
+
+<div class="container-site pb-[var(--section-space)]">
   <ul>
     {services.services.map((s, i) => {
       const d = items[s.id];
@@ -87,7 +91,7 @@ const priceFig = 'font-[family-name:var(--font-display)] text-[1.6rem] leading-n
       );
     })}
   </ul>
-</Section>
+</div>
 
 <Section tone="alt" label={page.terms.label} title={page.terms.title}>
   <ol class="grid gap-px border border-[var(--color-rule-strong)] bg-[var(--color-rule-strong)] sm:grid-cols-2 lg:grid-cols-4">

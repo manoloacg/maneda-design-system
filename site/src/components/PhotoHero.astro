@@ -1,0 +1,23 @@
+---
+/* Page opening: a wide photo, then the title on the left and the intro on the right. The slot sits under the intro. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { markPlaceholders } from '../i18n/utils';
+interface Props { image: ImageMetadata; alt: string; label: string; title: string; intro: string; position?: string; caption?: string; class?: string }
+const { image, alt, label, title, intro, position = 'object-center', caption, class: extra = 'pb-[var(--section-space)]' } = Astro.props;
+---
+
+<section class={`pt-6 md:pt-8 ${extra}`}>
+  <div class="container-site">
+    <Image src={image} alt={alt} widths={[640, 960, 1440, 2000]} sizes="(min-width: 1440px) 1320px, 100vw" loading="eager" fetchpriority="high" class={`aspect-[4/3] w-full object-cover md:aspect-[3/1] ${position}`} />
+    {caption && <p class="mt-3 text-sm text-[var(--color-text-muted)]">{caption}</p>}
+    <p class="sheet-label mt-10 text-[var(--color-text-muted)] md:mt-14">{label}</p>
+    <div class="mt-5 grid grid-cols-12 gap-x-8 gap-y-8">
+      <h1 class="col-span-12 text-[clamp(2.5rem,1.7rem+3vw,4.25rem)] lg:col-span-7" set:html={markPlaceholders(title)} />
+      <div class="col-span-12 lg:col-span-5 lg:pt-3">
+        <p class="lead" set:html={markPlaceholders(intro)} />
+        <slot />
+      </div>
+    </div>
+  </div>
+</section>

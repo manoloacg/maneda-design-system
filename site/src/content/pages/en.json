@@ -154,7 +154,9 @@
     "hero": {
       "label": "Services",
       "title": "Homes first. Drawings follow.",
-      "intro": "The main service is the complete custom home, from the first look at your lot through construction documents and permitting. If you need only one part, such as residential design, interiors, a site analysis, or a consultation, you can start there."
+      "intro": "The main service is the complete custom home, from the first look at your lot through construction documents and permitting. If you need only one part, such as residential design, interiors, a site analysis, or a consultation, you can start there.",
+        "alt": "Rendering of the kitchen and great room at The View, with a stair and a stone fireplace",
+        "caption": "The View, interior rendering"
     },
     "labels": {
       "included": "What is included",

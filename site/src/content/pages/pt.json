@@ -154,7 +154,9 @@
     "hero": {
       "label": "Serviços",
       "title": "Primeiro o lar. Depois os desenhos.",
-      "intro": "O serviço principal é o projeto completo da casa, da primeira análise do terreno ao projeto executivo e ao alvará. Se você precisa só de uma parte, como projeto residencial, interiores, análise de terreno ou consultoria, pode começar por ela."
+      "intro": "O serviço principal é o projeto completo da casa, da primeira análise do terreno ao projeto executivo e ao alvará. Se você precisa só de uma parte, como projeto residencial, interiores, análise de terreno ou consultoria, pode começar por ela.",
+        "alt": "Imagem renderizada da cozinha e da sala da residência The View, com escada e lareira de pedra",
+        "caption": "The View, imagem renderizada do interior"
     },
     "labels": {
       "included": "O que está incluído",
