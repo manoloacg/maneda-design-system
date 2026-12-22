@@ -6,12 +6,15 @@ import Faq from './Faq.astro';
 import Slot from './Slot.astro';
 import { slotVisible } from '../lib/slots';
 import SheetLabel from './SheetLabel.astro';
-import { getLang, getPage, markPlaceholders, routeFor, t } from '../i18n/utils';
+import { getPosts } from '../lib/journal';
+import site from '../content/site.json';
+import { detailPath, getLang, getPage, markPlaceholders, routeFor, t } from '../i18n/utils';
 
 const lang = getLang(Astro.url.pathname);
 const page = getPage(lang).process;
 const L = page.labels;
 const ph = markPlaceholders;
+const article = site.features.journal ? (await getPosts(lang)).find((p) => p.slug === 'how-a-design-project-runs') : null;
 ---
 
 <Section titleTag="h1" label={page.hero.label} title={page.hero.title} intro={page.hero.intro}>
@@ -76,5 +79,6 @@ const ph = markPlaceholders;
 <Section label={page.faq.label} title={page.faq.title}>
   <Faq items={page.faq.items} />
   <GuideLink class="mt-8" />
+  {article && <p class="mt-3 text-[var(--color-text-muted)]">{lang === 'pt' ? 'Leia também:' : 'Read next:'} <a href={detailPath(lang, 'journal', article.slug)} class="underline underline-offset-4">{article.data.title}</a></p>}
   <p class="mt-12"><Button href={routeFor(lang, 'contact')}>{t(lang, 'cta.requestQuote')}</Button></p>
 </Section>
