@@ -472,7 +472,8 @@
     "hero": {
       "label": "Nossa abordagem",
       "title": "Dedicamos tempo para entender antes de começar a projetar.",
-      "intro": "Cinco etapas, em linguagem clara, da primeira conversa aos desenhos. Começamos pelas pessoas que vão viver na casa, não pelos ambientes."
+      "intro": "Cinco etapas, em linguagem clara, da primeira conversa aos desenhos. Começamos pelas pessoas que vão viver na casa, não pelos ambientes.",
+        "alt": "Sol baixo da manhã e neblina sobre um campo verde aberto, com uma linha de árvores"
     },
     "labels": {
       "happens": "O que acontece",

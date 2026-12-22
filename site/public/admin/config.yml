@@ -1725,6 +1725,12 @@
                       "name": "intro",
                       "widget": "text",
                       "required": false
+                    },
+                    {
+                      "label": "Alt",
+                      "name": "alt",
+                      "widget": "string",
+                      "required": false
                     }
                   ]
                 },
@@ -5176,6 +5182,12 @@
                       "label": "Intro",
                       "name": "intro",
                       "widget": "text",
+                      "required": false
+                    },
+                    {
+                      "label": "Alt",
+                      "name": "alt",
+                      "widget": "string",
                       "required": false
                     }
                   ]

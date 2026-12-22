@@ -472,7 +472,8 @@
     "hero": {
       "label": "Our approach",
       "title": "We take the time to understand before we begin to design.",
-      "intro": "Five steps, in plain language, from the first conversation to the drawings. We start with the people who will live in the home, not with the rooms."
+      "intro": "Five steps, in plain language, from the first conversation to the drawings. We start with the people who will live in the home, not with the rooms.",
+        "alt": "Low morning sun and mist over an open green field with a line of trees"
     },
     "labels": {
       "happens": "What happens",
