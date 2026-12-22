@@ -7377,6 +7377,27 @@
                       }
                     }
                   ]
+                },
+                {
+                  "label": "Image Alt",
+                  "name": "imageAlt",
+                  "widget": "object",
+                  "required": false,
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "label": "En",
+                      "name": "en",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "label": "Pt",
+                      "name": "pt",
+                      "widget": "string",
+                      "required": false
+                    }
+                  ]
                 }
               ]
             },

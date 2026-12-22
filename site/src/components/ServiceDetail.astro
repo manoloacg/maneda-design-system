@@ -46,7 +46,7 @@ const clipFor = (sid: string) => {
 const clip = clipFor(id);
 const photo = (() => {
   const c = customFor(id);
-  if (c) return { src: c, alt: pick(lang, s.title) };
+  if (c) return { src: c, alt: pick(lang, (s as { imageAlt?: { en: string; pt: string } }).imageAlt ?? s.title) };
   if (id === 'residential-design') return { src: hero, alt: full.home.hero.alt };
   return undefined;
 })();

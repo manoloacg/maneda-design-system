@@ -35,7 +35,10 @@ const clipFor = (id: string) => {
 };
 const photoFor = (id: string): { src: ImageMetadata; alt: string } | undefined => {
   const c = customFor(id);
-  if (c) return { src: c, alt: pick(lang, services.services.find((s) => s.id === id)!.title) };
+  if (c) {
+    const s = services.services.find((x) => x.id === id)! as (typeof services.services)[number] & { imageAlt?: { en: string; pt: string } };
+    return { src: c, alt: pick(lang, s.imageAlt ?? s.title) };
+  }
   if (id === 'residential-design') return { src: hero, alt: full.home.hero.alt };
   return undefined;
 };

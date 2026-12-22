@@ -100,6 +100,10 @@
         "articles": [
           "what-a-site-analysis-tells-you"
         ]
+      },
+      "imageAlt": {
+        "en": "Open field with a line of trees and morning mist",
+        "pt": "Campo aberto com uma linha de árvores e neblina da manhã"
       }
     },
     {
@@ -122,6 +126,10 @@
         "articles": [
           "what-does-it-cost-to-design-a-house-in-florida"
         ]
+      },
+      "imageAlt": {
+        "en": "Samples of wood, stone, and textile laid out together",
+        "pt": "Amostras de madeira, pedra e tecido dispostas juntas"
       }
     }
   ],
