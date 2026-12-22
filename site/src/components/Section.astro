@@ -7,10 +7,12 @@ interface Props {
   title?: string;
   intro?: string;
   titleTag?: 'h1' | 'h2';
+  /* aside: the content lines up under the title column instead of using the full width */
+  aside?: boolean;
   class?: string;
 }
 import { markPlaceholders } from '../i18n/utils';
-const { id, tone = 'light', label, title, intro, titleTag: Tag = 'h2', class: extra = '' } = Astro.props;
+const { id, tone = 'light', label, title, intro, titleTag: Tag = 'h2', aside = false, class: extra = '' } = Astro.props;
 const toneClass = { light: '', alt: 'tone-alt', dark: 'tone-dark' }[tone];
 ---
 
@@ -19,14 +21,14 @@ const toneClass = { light: '', alt: 'tone-alt', dark: 'tone-dark' }[tone];
     {
       (label || title || intro) && (
         <header class="reveal mb-12 grid grid-cols-12 gap-x-6 gap-y-4 md:mb-16">
-          <div class="col-span-12 md:col-span-8">
-            {label && <p class="sheet-label mb-5 text-[var(--color-text-muted)]">{label}</p>}
-            {title && <Tag set:html={markPlaceholders(title)} />}
-            {intro && <p class="lead mt-6 max-w-[60ch]" set:html={markPlaceholders(intro)} />}
+          {label && <p class="sheet-label col-span-12 text-[var(--color-text-muted)] lg:col-span-3 lg:pt-[0.9rem]">{label}</p>}
+          <div class={`col-span-12 ${label ? 'lg:col-span-9' : aside ? 'lg:col-span-9 lg:col-start-4' : ''}`}>
+            {title && <Tag class="max-w-[24ch]" set:html={markPlaceholders(title)} />}
+            {intro && <p class="lead mt-6 max-w-[58ch]" set:html={markPlaceholders(intro)} />}
           </div>
         </header>
       )
     }
-    <slot />
+    {aside ? <div class="lg:ml-[calc(25%+0.375rem)]"><slot /></div> : <slot />}
   </div>
 </section>

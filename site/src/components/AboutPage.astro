@@ -43,7 +43,7 @@ const showStudio = studioSlots.some((id) => slotVisible(id));
 
 {
   page.sections.map((sec, i) => (
-    <Section tone={i % 2 ? 'light' : 'alt'} label={sec.label} title={sec.title}>
+    <Section tone={i % 2 ? 'light' : 'alt'} aside label={sec.label} title={sec.title}>
       <div class="grid max-w-[64ch] gap-6 text-lg">
         {sec.paragraphs.map((para) => <p>{para}</p>)}
       </div>
@@ -78,6 +78,6 @@ const showStudio = studioSlots.some((id) => slotVisible(id));
   </ul>
 </Section>
 
-<Section title={page.cta.title} intro={page.cta.text}>
+<Section aside title={page.cta.title} intro={page.cta.text}>
   <Button href={routeFor(lang, 'contact')}>{t(lang, 'cta.requestQuote')}</Button>
 </Section>

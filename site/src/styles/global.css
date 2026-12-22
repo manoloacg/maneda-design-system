@@ -36,7 +36,7 @@
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     font-weight: var(--weight-light);
-    line-height: 1.1;
+    line-height: 1.04;
     letter-spacing: var(--tracking-display);
     text-wrap: balance;
   }

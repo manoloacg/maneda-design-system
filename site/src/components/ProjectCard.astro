@@ -18,8 +18,9 @@ interface Props {
   as?: 'h2' | 'h3';
   /* Above the fold: load at once and skip the fade-in so it counts as painted right away */
   priority?: boolean;
+  wide?: boolean;
 }
-const { href, number, type, location, result, title, image, alt = '', as: Heading = 'h3', priority = false } = Astro.props;
+const { href, number, type, location, result, title, image, alt = '', as: Heading = 'h3', priority = false, wide = false } = Astro.props;
 ---
 
 <article class={priority ? 'group' : 'reveal group'}>
@@ -27,16 +28,17 @@ const { href, number, type, location, result, title, image, alt = '', as: Headin
     <div class="overflow-hidden">
       {
         image ? (
-          <Image src={image} alt={alt} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 380px, 100vw" class="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} />
+          <Image src={image} alt={alt} widths={[480, 800, 1200, 1800]} sizes={wide ? '100vw' : '(min-width: 768px) 50vw, 100vw'} class={`${wide ? 'aspect-[4/3] md:aspect-[21/9]' : 'aspect-[3/2]'} w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]`} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} />
         ) : (
           <ImagePlaceholder ratio="4 / 3" note={alt} />
         )
       }
     </div>
-    <div class="mt-5 border-t border-[var(--color-rule-strong)] pt-4">
-      <SheetLabel text={number} class="mb-3" />
-      <Heading class="mb-2 text-[var(--text-h3)]" set:html={markPlaceholders(title)} />
-      <p class="sheet-label mb-3 text-[var(--color-text-muted)]">{type} · {location}</p>
+    <div class="mt-5 grid gap-x-8 gap-y-2 md:grid-cols-2">
+      <div>
+        <Heading class="text-[length:var(--text-h3)]" set:html={markPlaceholders(title)} />
+        <p class="sheet-label mt-3 text-[var(--color-text-muted)]">{type} · {location}</p>
+      </div>
       <p class="text-[var(--color-text-muted)]" set:html={markPlaceholders(result)} />
     </div>
   </a>

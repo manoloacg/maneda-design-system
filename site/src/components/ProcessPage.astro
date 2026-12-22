@@ -17,7 +17,7 @@ const ph = markPlaceholders;
 const article = site.features.journal ? (await getPosts(lang)).find((p) => p.slug === 'how-a-design-project-runs') : null;
 ---
 
-<Section titleTag="h1" label={page.hero.label} title={page.hero.title} intro={page.hero.intro}>
+<Section titleTag="h1" aside label={page.hero.label} title={page.hero.title} intro={page.hero.intro}>
   <p class="max-w-[65ch] text-sm text-[var(--color-text-muted)]">{page.durationNote}</p>
 </Section>
 
@@ -76,7 +76,7 @@ const article = site.features.journal ? (await getPosts(lang)).find((p) => p.slu
 </Section>
 )}
 
-<Section label={page.faq.label} title={page.faq.title}>
+<Section aside label={page.faq.label} title={page.faq.title}>
   <Faq items={page.faq.items} />
   <GuideLink class="mt-8" />
   {article && <p class="mt-3 text-[var(--color-text-muted)]">{lang === 'pt' ? 'Leia também:' : 'Read next:'} <a href={detailPath(lang, 'journal', article.slug)} class="underline underline-offset-4">{article.data.title}</a></p>}

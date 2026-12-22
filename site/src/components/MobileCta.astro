@@ -9,8 +9,18 @@ const hidden = Astro.url.pathname === contact;
 
 {
   !hidden && (
-    <section aria-label={t(lang, 'cta.requestQuote')} class="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--color-rule)] bg-[var(--color-bg)] p-2 xl:hidden">
+    <section data-mobile-cta aria-label={t(lang, 'cta.requestQuote')} class="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--color-rule)] bg-[var(--color-bg)] p-2 xl:hidden">
       <Button href={contact} class="w-full">{t(lang, 'cta.requestQuote')}</Button>
     </section>
   )
 }
+
+<script>
+  // Stay out of the way until the page's own first button has scrolled off.
+  const bar = document.querySelector<HTMLElement>('[data-mobile-cta]');
+  if (bar) {
+    const sync = () => { bar.style.visibility = scrollY > innerHeight * 0.8 ? 'visible' : 'hidden'; };
+    sync();
+    addEventListener('scroll', sync, { passive: true });
+  }
+</script>

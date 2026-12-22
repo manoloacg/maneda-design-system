@@ -3,194 +3,186 @@ import Section from './Section.astro';
 import Button from './Button.astro';
 import { Image } from 'astro:assets';
 import hero from '../assets/hero-home.jpg';
+import greatRoom from '../assets/view-kitchen-great-room.webp';
+import foyer from '../assets/view-foyer.webp';
+import sketch from '../assets/view-sketch-elevation.webp';
+import plan from '../assets/ohio-m-sauna.webp';
+import portrait from '../assets/slots/about-portrait.webp';
+import band from '../assets/slots/home-band.webp';
 import ProjectCard from './ProjectCard.astro';
-import SheetLabel from './SheetLabel.astro';
-import ServiceArt from './ServiceArt.astro';
-import Slot from './Slot.astro';
-import { slotVisible } from '../lib/slots';
-import services from '../content/services.json';
-import pricing from '../content/pricing.json';
-import site from '../content/site.json';
 import voices from '../content/testimonials.json';
+import services from '../content/services.json';
 import { getProjects } from '../lib/projects';
-import { formatUsd, getLang, getPage, pick, routeFor, t, detailPath } from '../i18n/utils';
+import { getLang, getPage, pick, routeFor, t, detailPath } from '../i18n/utils';
 
 const lang = getLang(Astro.url.pathname);
-const p = getPage(lang).home;
-const labels = getPage(lang).work.filters;
+const full = getPage(lang);
+const p = full.home;
+const labels = full.work.filters;
 const contact = routeFor(lang, 'contact');
-const projects = (await getProjects(lang)).slice(0, 3);
-const num = (i: number) => String(i + 1).padStart(2, '0');
-const L = getPage(lang).services.labels;
+const [lead, ...rest] = await getProjects(lang);
+const concept = full.caseStudy.sections.conceptLabel;
+const vis = lead.data.visualizations ?? [];
+const pt = lang === 'pt';
 const quotes = (voices.items as { quoteEn?: string; quotePt?: string; name?: string; role?: string; approved?: boolean }[])
-  .filter((q) => q.approved && (lang === 'pt' ? q.quotePt || q.quoteEn : q.quoteEn || q.quotePt))
-  .map((q) => ({ text: (lang === 'pt' ? q.quotePt || q.quoteEn : q.quoteEn || q.quotePt) as string, name: q.name, role: q.role }));
-const audienceSlots = ['home-audience-owners', 'home-audience-pt', 'home-audience-builders'];
+  .filter((q) => q.approved && (q.quoteEn || q.quotePt))
+  .map((q) => ({ text: (pt ? q.quotePt || q.quoteEn : q.quoteEn || q.quotePt) as string, by: [q.name, q.role].filter(Boolean).join(', ') }));
+const x = {
+  kind: pt ? 'Projetos residenciais em Orlando, Flórida' : 'Residential design in Orlando, Florida',
+  founder: pt ? 'Fundador e designer residencial' : 'Founder and residential designer',
+  about: pt ? 'Conheça Manolo' : 'Meet Manolo',
+  readView: pt ? 'Ver o projeto' : 'See the project',
+  sketch: pt ? 'Estudo à mão' : 'Hand study',
+  plan: pt ? 'Planta do nível inferior, detalhe' : 'Lower level plan, detail',
+  render: pt ? 'The View, Ohio. Imagem de projeto, não é fotografia.' : 'The View, Ohio. Design rendering, not a photograph.',
+};
+const [, ptOwners, builders] = p.audience.items;
 ---
 
-<section class="relative">
-  <div class="relative">
-    <Image
-      src={hero}
-      alt={p.hero.alt}
-      widths={[480, 720, 960, 1280, 1600, 2000]}
-      sizes="100vw"
-      quality={62}
-      loading="eager"
-      fetchpriority="high"
-      class="aspect-[4/3] w-full object-cover object-[50%_100%] md:aspect-[16/9] xl:aspect-[16/9]"
-    />
-    <!-- Dark fade behind the headline so the text stays readable on any photo -->
-    <div aria-hidden="true" class="absolute inset-x-0 bottom-0 hidden h-[75%] bg-[linear-gradient(to_top,rgba(13,13,13,0.94),rgba(13,13,13,0.86)_50%,rgba(13,13,13,0))] xl:block"></div>
-  </div>
-  <div class="container-site pb-12 pt-10 text-obsidian xl:absolute xl:inset-x-0 xl:bottom-0 xl:pb-14 xl:pt-0 xl:text-ivory xl:[--color-text-muted:var(--ivory)]">
-    <h1 class="max-w-[16ch] xl:max-w-[22ch] xl:text-[clamp(2.5rem,1rem+3vw,3.75rem)]">{t(lang, 'home.headline')}</h1>
-    <p class="mt-4 font-[family-name:var(--font-display)] text-[1.35rem] italic leading-snug xl:text-[1.6rem]">{t(lang, 'home.tagline')}</p>
-    <p class="lead mt-6 max-w-[52ch] xl:mt-5 xl:max-w-[110ch] xl:text-[1.1rem]">{t(lang, 'home.subhead')}</p>
-    <div class="mt-8 flex flex-wrap gap-4 xl:hidden">
-      <Button href={contact}>{t(lang, 'cta.requestQuote')}</Button>
-      <Button href={routeFor(lang, 'work')} variant="secondary">{t(lang, 'cta.seeWork')}</Button>
-    </div>
-    <div class="mt-7 hidden flex-wrap gap-4 xl:flex">
-      <Button href={contact}>{t(lang, 'cta.requestQuote')}</Button>
-      <Button href={routeFor(lang, 'work')} variant="secondary" tone="dark">{t(lang, 'cta.seeWork')}</Button>
+<section>
+  <Image src={hero} alt={p.hero.alt} widths={[480, 720, 960, 1280, 1600, 2000]} sizes="100vw" quality={70} loading="eager" fetchpriority="high"
+    class="aspect-[5/4] w-full object-cover object-[50%_62%] md:aspect-auto md:h-[min(56vh,42vw)] [filter:saturate(0.8)]" />
+  <div class="container-site grid gap-x-12 gap-y-6 pb-16 pt-6 lg:grid-cols-12 lg:pb-20 lg:pt-8">
+    <h1 class="lg:col-span-7">
+      <span class="mb-4 block font-[family-name:var(--font-body)] text-base font-normal leading-normal text-[var(--color-text-muted)]">{x.kind}</span>
+      {t(lang, 'home.headline')}
+    </h1>
+    <div class="lg:col-span-5 lg:pt-10">
+      <p class="mb-4 font-[family-name:var(--font-display)] text-[1.6rem] italic leading-snug">{t(lang, 'home.tagline')}</p>
+      <p class="text-[1.05rem] text-[var(--color-text-muted)]">{t(lang, 'home.subhead')}</p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <Button href={contact}>{t(lang, 'cta.requestQuote')}</Button>
+        <Button href={routeFor(lang, 'work')} variant="text">{t(lang, 'cta.seeWork')}</Button>
+      </div>
     </div>
   </div>
 </section>
 
-<Section label={p.positioning.label} title={p.positioning.title} intro={p.positioning.text} />
-
-{slotVisible('home-band') && <div class="reveal"><Slot id="home-band" ratio="21 / 9" sizes="100vw" /></div>}
-
-<Section tone="alt" label={p.start.label} title={p.start.title} intro={p.start.text}>
-  {site.showPrices && <ul class="grid gap-px border border-[var(--color-rule-strong)] bg-[var(--color-rule-strong)] md:grid-cols-3">
-    {
-      pricing.consultations.map((c) => (
-        <li class="reveal bg-[var(--color-bg)] p-6">
-          <p class="font-[family-name:var(--font-display)] text-[2.2rem] leading-none">{formatUsd(lang, c.amount)}</p>
-          <p class="mt-3">{pick(lang, c.duration)}</p>
-          <p class="mt-1 text-sm text-[var(--color-text-muted)]">{L.creditLabel} {formatUsd(lang, c.credit)}</p>
-        </li>
-      ))
-    }
-  </ul>}
-  <div class={`flex flex-wrap items-center gap-x-8 gap-y-4 ${site.showPrices ? 'mt-10' : ''}`}>
-    <Button href={`${contact}?service=consultations`}>{p.start.button}</Button>
-    {site.booking?.url && <Button href={site.booking.url} variant="secondary">{p.start.bookCall}</Button>}
-    <Button href={detailPath(lang, 'services', 'consultations')} variant="text">{p.start.more}</Button>
-  </div>
-</Section>
-
-<Section label={p.audience.label} title={p.audience.title}>
-  <div class="grid gap-10 md:grid-cols-3">
-    {
-      p.audience.items.map((item, i) => (
-        <div class="reveal border-t border-[var(--color-rule-strong)] pt-6">
-          {slotVisible(audienceSlots[i]) && <div class="mb-6"><Slot id={audienceSlots[i]} ratio="4 / 3" sizes="(min-width: 768px) 30vw, 100vw" /></div>}
-          <SheetLabel text={num(i)} class="mb-4" />
-          <h3 class="mb-4">{item.title}</h3>
-          <p class="text-[var(--color-text-muted)]">{item.text}</p>
-          {'link' in item && (
-            <p class="mt-4"><Button href={`${routeFor(lang, 'services')}#builders`} variant="text">{item.link}</Button></p>
-          )}
-        </div>
-      ))
-    }
-  </div>
-</Section>
-
-<Section tone="alt" label={p.services.label} title={p.services.title}>
-  <ol class="border-t border-[var(--color-rule-strong)]">
-    {
-      services.services.map((s, i) => (
-        <li class="reveal grid grid-cols-12 items-baseline gap-x-6 gap-y-2 border-b border-[var(--color-rule)] py-7">
-          <span class="col-span-2 flex items-center gap-3 md:col-span-1">
-            <span class="sheet-label text-[var(--color-text-muted)]">{num(i)}</span>
-          </span>
-          <h3 class="col-span-10 flex items-center gap-4 md:col-span-4">
-            <ServiceArt kind={s.id as 'residential-design'} variant="icon" class="h-9 w-9 shrink-0 text-obsidian" />
-            <span>{pick(lang, s.title)}</span>
-          </h3>
-          <p class="col-span-12 text-[var(--color-text-muted)] md:col-span-5">{pick(lang, s.summary)}</p>
-          <p class="col-span-12 md:col-span-2 md:text-right">
-            <Button href={detailPath(lang, 'services', s.id)} variant="text">{p.services.learnMore}<span class="sr-only">&nbsp;{p.services.learnMoreAbout} {pick(lang, s.title)}</span></Button>
-          </p>
-        </li>
-      ))
-    }
-  </ol>
-</Section>
-
-<Section label={p.work.label} title={p.work.title}>
-  <div class="grid gap-10 md:grid-cols-3">
-    {
-      projects.map((pr) => (
-        <ProjectCard
-          href={detailPath(lang, 'work', pr.slug)}
-          number={pr.data.number}
-          title={pr.data.title}
-          type={labels[pr.data.type]}
-          location={pr.data.location}
-          result={pr.data.result}
-          alt={pr.data.heroAlt}
-          image={pr.data.cardImage ?? pr.data.heroImage}
-        />
-      ))
-    }
-  </div>
-  <p class="mt-12"><Button href={routeFor(lang, 'work')} variant="secondary">{p.work.viewAll}</Button></p>
-</Section>
-
-{
-  quotes.length > 0 && (
-    <Section tone="alt" label={p.voices.label} title={p.voices.title}>
-      <ul class="grid gap-10 md:grid-cols-2">
-        {quotes.map((q) => (
-          <li class="reveal border-t border-[var(--color-rule-strong)] pt-6">
-            <blockquote class="font-[family-name:var(--font-display)] text-[1.6rem] leading-snug">&ldquo;{q.text}&rdquo;</blockquote>
-            {(q.name || q.role) && <p class="sheet-label mt-4 text-[var(--color-text-muted)]">{[q.name, q.role].filter(Boolean).join(', ')}</p>}
-          </li>
+<section class="border-t border-[var(--color-rule)]" style="padding-block:var(--section-space)">
+  <div class="grid grid-cols-12 items-start gap-x-6 gap-y-10 container-site">
+    <figure class="col-span-8 md:col-span-4 lg:col-span-3">
+      <Image src={portrait} alt={full.about.hero.portraitAlt} widths={[320, 480, 720]} sizes="(min-width: 1024px) 25vw, 66vw" class="aspect-[4/5] w-full object-cover" />
+      <figcaption class="mt-3 text-sm text-[var(--color-text-muted)]"><span class="block text-obsidian">Manolo Castaneda</span>{x.founder}</figcaption>
+    </figure>
+    <div class="col-span-12 md:col-span-8 lg:col-span-8 lg:col-start-5">
+      <h2 class="text-[length:clamp(2.3rem,1.4rem+3.4vw,4.4rem)]">{p.positioning.title}</h2>
+      <p class="lead mt-7 max-w-[56ch]">{p.positioning.text}</p>
+      <p class="mt-6"><Button href={routeFor(lang, 'about')} variant="text">{x.about}</Button></p>
+      <dl class="mt-12 grid gap-x-8 gap-y-6 sm:grid-cols-3">
+        {[0, 2, 3].map((n) => p.credibility.items[n]).map((c) => (
+          <div class="border-t border-[var(--color-rule-strong)] pt-4">
+            <dt class="font-[family-name:var(--font-display)] text-[length:2.4rem] leading-none">{c.k}</dt>
+            <dd class="mt-3 text-[0.95rem] text-[var(--color-text-muted)]">{c.v}</dd>
+          </div>
         ))}
-      </ul>
-    </Section>
-  )
-}
-
-<Section tone={quotes.length > 0 ? 'light' : 'alt'} label={p.process.label} title={p.process.title}>
-  <ol class="grid gap-8 md:grid-cols-5">
-    {
-      p.process.steps.map((s, i) => (
-        <li class="reveal border-t border-[var(--color-rule-strong)] pt-5">
-          <SheetLabel text={num(i)} rule={false} class="mb-3" />
-          <h3 class="mb-3 text-[1.35rem]">{s.title}</h3>
-          <p class="text-sm text-[var(--color-text-muted)]">{s.text}</p>
-        </li>
-      ))
-    }
-  </ol>
-  <p class="mt-12"><Button href={routeFor(lang, 'process')} variant="text">{p.process.link}</Button></p>
-</Section>
-
-<Section tone="dark" label={p.credibility.label} title={p.credibility.title}>
-  <dl class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-    {
-      p.credibility.items.map((c) => (
-        <div class="reveal border-t border-[var(--color-rule)] pt-5">
-          <dt class="font-[family-name:var(--font-display)] text-[var(--text-h2)] font-light leading-none text-gold">{c.k}</dt>
-          <dd class="mt-4 text-[var(--color-text-muted)]">{c.v}</dd>
-        </div>
-      ))
-    }
-  </dl>
-</Section>
-
-<Section tone="alt" label={p.cta.label} title={p.cta.title} intro={p.cta.text}>
-  <div class="grid grid-cols-12 gap-6">
-    <ul class="col-span-12 border-t border-[var(--color-rule-strong)] md:col-span-6">
-      {p.cta.fields.map((f) => <li class="border-b border-[var(--color-rule)] py-4 text-[var(--color-text-muted)]">{f}</li>)}
-    </ul>
-    <div class="col-span-12 md:col-span-6 md:self-end md:text-right">
-      <Button href={contact}>{t(lang, 'cta.requestQuote')}</Button>
+      </dl>
     </div>
   </div>
-</Section>
+</section>
+
+<section class="tone-dark" style="padding-block:var(--section-space)">
+  <div class="container-site">
+    <div class="grid gap-x-12 gap-y-6 lg:grid-cols-12">
+      <h2 class="lg:col-span-6">{lead.data.title}<span class="mt-4 block font-[family-name:var(--font-body)] text-base leading-normal text-mist">{labels[lead.data.type]}, {lead.data.location}</span></h2>
+      <div class="lg:col-span-5 lg:col-start-8">
+        <p class="text-[1.05rem] text-mist">{lead.data.movesIntro}</p>
+        <p class="mt-4"><Button href={detailPath(lang, 'work', lead.slug)} variant="text">{x.readView}</Button></p>
+      </div>
+    </div>
+    <figure class="mt-12">
+      <Image src={greatRoom} alt={vis[0]?.alt ?? ''} widths={[640, 960, 1320, 1666]} sizes="(min-width: 1320px) 1320px, 100vw" class="aspect-[4/3] w-full object-cover md:aspect-[2/1]" />
+      <figcaption class="mt-3 text-sm text-mist">{concept}</figcaption>
+    </figure>
+    <div class="mt-8 grid gap-6 md:grid-cols-12">
+      <figure class="md:col-span-4">
+        <Image src={foyer} alt={vis[2]?.alt ?? ''} widths={[480, 720, 952]} sizes="(min-width: 768px) 33vw, 100vw" class="aspect-[4/5] w-full object-cover object-bottom md:h-[calc(100%-2.2rem)] md:aspect-auto" />
+        <figcaption class="mt-3 text-sm text-mist">{concept}</figcaption>
+      </figure>
+      <div class="grid gap-6 md:col-span-8 md:grid-rows-2">
+        {[[sketch, x.sketch, lead.data.sketches?.[1]?.alt, 'object-cover'], [plan, x.plan, lead.data.moves[4]?.alt, 'object-contain']].map(([src, cap, alt, fit]) => (
+          <figure class="relative overflow-hidden bg-white">
+            <Image src={src as ImageMetadata} alt={(alt as string) ?? ''} widths={[640, 960, 1320]} sizes="(min-width: 768px) 60vw, 100vw" class={`aspect-[2/1] w-full p-4 ${fit}`} />
+            <figcaption class="absolute bottom-3 left-4 bg-white px-1 text-sm text-slate">{cap}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-block:var(--section-space)">
+  <div class="container-site">
+    <h2 class="mb-10">{p.work.title}</h2>
+    <div class="grid gap-x-8 gap-y-12 md:grid-cols-2">
+      {rest.map((pr) => (
+        <ProjectCard href={detailPath(lang, 'work', pr.slug)} number={pr.data.number} title={pr.data.title} type={labels[pr.data.type]} location={pr.data.location} result={pr.data.result} alt={pr.data.heroAlt} image={pr.data.cardImage ?? pr.data.heroImage} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="tone-alt" style="padding-block:var(--section-space)">
+  <div class="container-site grid gap-x-12 gap-y-10 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <h2 class="lg:sticky lg:top-28">{p.services.title}</h2>
+    </div>
+    <ul class="border-t border-[var(--color-rule-strong)] lg:col-span-8">
+      {services.services.map((s) => (
+        <li class="border-b border-[var(--color-mist)]">
+          <a href={detailPath(lang, 'services', s.id)} class="group grid items-baseline gap-x-8 gap-y-2 py-7 no-underline md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)_1.5rem]">
+            <h3 class="decoration-gold decoration-1 underline-offset-8 group-hover:underline">{pick(lang, s.title)}</h3>
+            <span class="text-[var(--color-text-muted)]">{pick(lang, s.summary)}</span>
+            <span aria-hidden="true" class="hidden transition-transform group-hover:translate-x-1 md:block">&rarr;</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section style="padding-block:var(--section-space)">
+  <div class="container-site">
+    <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
+      <h2 class="max-w-[22ch]">{p.process.title}</h2>
+      <Button href={routeFor(lang, 'process')} variant="text">{p.process.link}</Button>
+    </div>
+    <ol class="grid gap-x-6 md:grid-cols-5">
+      {p.process.steps.map((s, i) => (
+        <li class="grid grid-cols-[2.5rem_minmax(0,1fr)] border-t border-[var(--color-rule-strong)] py-5 md:block md:pt-5">
+          <span class="font-[family-name:var(--font-display)] text-[1.6rem] text-gold-dark md:text-[2.6rem] md:leading-none" aria-hidden="true">{i + 1}</span>
+          <div><h3 class="md:mt-6">{s.title}</h3>
+          <p class="mt-2 text-[0.95rem] text-[var(--color-text-muted)]">{s.text}</p></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+{quotes.length > 0 && (
+  <Section tone="alt" title={p.voices.title}>
+    <ul class="grid gap-10 md:grid-cols-2">
+      {quotes.map((q) => <li><blockquote class="font-[family-name:var(--font-display)] text-[1.8rem] leading-snug">&ldquo;{q.text}&rdquo;</blockquote>{q.by && <p class="mt-4 text-[var(--color-text-muted)]">{q.by}</p>}</li>)}
+    </ul>
+  </Section>
+)}
+
+<section class="tone-dark">
+  <div class="container-site grid md:grid-cols-2">
+    {[[ptOwners, pt ? null : '/pt/', pt ? '' : 'Ver o site em português'], [builders, `${routeFor(lang, 'services')}#builders`, builders.link]].map(([it, href, txt]: any, i) => (
+      <div class={`py-[clamp(3rem,6vw,5.5rem)] ${i ? 'border-t border-graphite md:border-l md:border-t-0 md:pl-14' : 'md:pr-14'}`}>
+        <h2 class="text-[length:clamp(1.9rem,1.4rem+1.6vw,2.8rem)]">{it.title}</h2>
+        <p class="mt-5 max-w-[46ch] text-mist">{it.text}</p>
+        {href && <p class="mt-5"><Button href={href} variant="text">{txt}</Button></p>}
+      </div>
+    ))}
+  </div>
+</section>
+
+<section class="grid lg:grid-cols-2">
+  <Image src={band} alt="" widths={[640, 960, 1600]} sizes="(min-width: 1024px) 50vw, 100vw" class="aspect-[16/9] h-full w-full object-cover object-right lg:aspect-auto" />
+  <div class="tone-alt px-[var(--gutter)] py-[clamp(4rem,9vw,8.5rem)] lg:px-20">
+    <h2>{p.start.title}</h2>
+    <p class="lead mt-6 max-w-[48ch]">{p.start.text}</p>
+    <p class="mt-9"><Button href={contact}>{t(lang, 'cta.requestQuote')}</Button></p>
+  </div>
+</section>

@@ -51,22 +51,27 @@ const link = 'underline decoration-gold';
 
       <FormField name="name" label={F.name} required autocomplete="name" />
       <FormField name="email" label={F.email} type="email" required autocomplete="email" />
-      <FormField name="phone" label={F.phone} type="tel" autocomplete="tel" />
-      <FormField name="language" label={F.language} type="select" options={F.languageOptions} value={lang} required />
       <FormField name="who" label={F.who} type="select" options={F.whoOptions} emptyLabel={F.choose} required />
-      <FormField name="service" label={F.service} type="select" options={F.serviceOptions} value="not-sure" />
       <FormField name="projectType" label={F.projectType} type="select" options={F.projectTypeOptions} emptyLabel={F.choose} required />
       <FormField name="city" label={F.city} required autocomplete="address-level2" />
-      <FormField name="size" label={F.size} inputmode="numeric" />
-      <FormField name="start" label={F.start} type="select" options={F.startOptions} emptyLabel={F.choose} />
       <FormField name="budget" label={F.budget} type="select" options={F.budgetOptions} emptyLabel={F.choose} hint={F.budgetHint} />
-      <FormField name="heard" label={F.heard} type="select" options={F.heardOptions} emptyLabel={F.choose} />
       <div class="md:col-span-2">
         <FormField name="description" label={F.description} type="textarea" hint={F.descriptionHint} required rows={6} />
       </div>
+      <details class="group border-y border-[var(--color-rule-strong)] md:col-span-2">
+        <summary class="flex min-h-[var(--tap)] cursor-pointer items-center justify-between py-4"><span>{lang === "pt" ? "Adicionar detalhes (opcional)" : "Add more detail (optional)"}</span><span aria-hidden="true" class="text-xl group-open:rotate-45">+</span></summary>
+        <div class="grid gap-5 pb-6 md:grid-cols-2">
+      <FormField name="phone" label={F.phone} type="tel" autocomplete="tel" />
+      <FormField name="language" label={F.language} type="select" options={F.languageOptions} value={lang} required />
+      <FormField name="service" label={F.service} type="select" options={F.serviceOptions} value="not-sure" />
+      <FormField name="size" label={F.size} inputmode="numeric" />
+      <FormField name="start" label={F.start} type="select" options={F.startOptions} emptyLabel={F.choose} />
+      <FormField name="heard" label={F.heard} type="select" options={F.heardOptions} emptyLabel={F.choose} />
       <div class="md:col-span-2">
         <FormField name="files" label={F.files} type="url" hint={F.filesHint} inputmode="url" />
       </div>
+        </div>
+      </details>
       <div class="md:col-span-2">
         <p data-status class="mb-4 min-h-[1.5rem] text-[#9B1C1C]" role="alert"></p>
         <Button type="submit">{F.submit}</Button>
