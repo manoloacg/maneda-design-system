@@ -65,7 +65,7 @@ const priceFig = 'font-[family-name:var(--font-display)] text-[1.6rem] leading-n
       const photo = photoFor(s.id);
       const clip = clipFor(s.id);
       return (
-        <li id={s.id} class="grid items-center gap-x-14 gap-y-8 border-t border-[var(--color-rule-strong)] py-12 md:grid-cols-2">
+        <li id={s.id} class="reveal grid items-center gap-x-14 gap-y-8 border-t border-[var(--color-rule-strong)] py-12 md:grid-cols-2">
           <div class={i % 2 ? 'md:order-2' : ''}>
             {clip ? <Video src={clip.src} webm={clip.webm} poster={clip.poster} ratio="3 / 2" />
               : photo ? <Image src={photo.src} alt={photo.alt} widths={[480, 800, 1200]} sizes="(min-width: 768px) 48vw, 100vw" class="aspect-[3/2] w-full object-cover" loading={i ? 'lazy' : 'eager'} />

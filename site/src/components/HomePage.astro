@@ -60,11 +60,11 @@ const [, ptOwners, builders] = p.audience.items;
 
 <section class="border-t border-[var(--color-rule)]" style="padding-block:var(--section-space)">
   <div class="grid grid-cols-12 items-start gap-x-6 gap-y-10 container-site">
-    <figure class="col-span-8 md:col-span-4 lg:col-span-3">
+    <figure class="reveal col-span-8 md:col-span-4 lg:col-span-3">
       <Image src={portrait} alt={full.about.hero.portraitAlt} widths={[320, 480, 720]} sizes="(min-width: 1024px) 25vw, 66vw" class="aspect-[4/5] w-full object-cover" />
       <figcaption class="mt-3 text-sm text-[var(--color-text-muted)]"><span class="block text-obsidian">Manolo Castaneda</span>{x.founder}</figcaption>
     </figure>
-    <div class="col-span-12 md:col-span-8 lg:col-span-8 lg:col-start-5">
+    <div class="reveal col-span-12 md:col-span-8 lg:col-span-8 lg:col-start-5">
       <h2 class="text-[length:clamp(2.3rem,1.4rem+3.4vw,4.4rem)]">{p.positioning.title}</h2>
       <p class="lead mt-7 max-w-[56ch]">{p.positioning.text}</p>
       <p class="mt-6"><Button href={routeFor(lang, 'about')} variant="text">{x.about}</Button></p>
@@ -82,25 +82,25 @@ const [, ptOwners, builders] = p.audience.items;
 
 <section class="tone-dark" style="padding-block:var(--section-space)">
   <div class="container-site">
-    <div class="grid gap-x-12 gap-y-6 lg:grid-cols-12">
+    <div class="reveal grid gap-x-12 gap-y-6 lg:grid-cols-12">
       <h2 class="lg:col-span-6">{lead.data.title}<span class="mt-4 block font-[family-name:var(--font-body)] text-base leading-normal text-mist">{labels[lead.data.type]}, {lead.data.location}</span></h2>
       <div class="lg:col-span-5 lg:col-start-8">
         <p class="text-[1.05rem] text-mist">{lead.data.movesIntro}</p>
         <p class="mt-4"><Button href={detailPath(lang, 'work', lead.slug)} variant="text">{x.readView}</Button></p>
       </div>
     </div>
-    <figure class="mt-12">
+    <figure class="reveal mt-12">
       <Image src={greatRoom} alt={vis[0]?.alt ?? ''} widths={[640, 960, 1320, 1666]} sizes="(min-width: 1320px) 1320px, 100vw" class="aspect-[4/3] w-full object-cover md:aspect-[2/1]" />
       <figcaption class="mt-3 text-sm text-mist">{concept}</figcaption>
     </figure>
     <div class="mt-8 grid gap-6 md:grid-cols-12">
-      <figure class="md:col-span-4">
+      <figure class="reveal md:col-span-4">
         <Image src={foyer} alt={vis[2]?.alt ?? ''} widths={[480, 720, 952]} sizes="(min-width: 768px) 33vw, 100vw" class="aspect-[4/5] w-full object-cover object-bottom md:h-[calc(100%-2.2rem)] md:aspect-auto" />
         <figcaption class="mt-3 text-sm text-mist">{concept}</figcaption>
       </figure>
       <div class="grid gap-6 md:col-span-8 md:grid-rows-2">
         {[[sketch, x.sketch, lead.data.sketches?.[1]?.alt, 'object-cover'], [plan, x.plan, lead.data.moves[4]?.alt, 'object-contain']].map(([src, cap, alt, fit]) => (
-          <figure class="relative overflow-hidden bg-white">
+          <figure class="reveal relative overflow-hidden bg-white">
             <Image src={src as ImageMetadata} alt={(alt as string) ?? ''} widths={[640, 960, 1320]} sizes="(min-width: 768px) 60vw, 100vw" class={`aspect-[2/1] w-full p-4 ${fit}`} />
             <figcaption class="absolute bottom-3 left-4 bg-white px-1 text-sm text-slate">{cap}</figcaption>
           </figure>
@@ -112,7 +112,7 @@ const [, ptOwners, builders] = p.audience.items;
 
 <section style="padding-block:var(--section-space)">
   <div class="container-site">
-    <h2 class="mb-10">{p.work.title}</h2>
+    <h2 class="reveal mb-10">{p.work.title}</h2>
     <div class="grid gap-x-8 gap-y-12 md:grid-cols-2">
       {rest.map((pr) => (
         <ProjectCard href={detailPath(lang, 'work', pr.slug)} number={pr.data.number} title={pr.data.title} type={labels[pr.data.type]} location={pr.data.location} result={pr.data.result} alt={pr.data.heroAlt} image={pr.data.cardImage ?? pr.data.heroImage} />
@@ -128,7 +128,7 @@ const [, ptOwners, builders] = p.audience.items;
     </div>
     <ul class="border-t border-[var(--color-rule-strong)] lg:col-span-8">
       {services.services.map((s) => (
-        <li class="border-b border-[var(--color-mist)]">
+        <li class="reveal border-b border-[var(--color-mist)]">
           <a href={detailPath(lang, 'services', s.id)} class="group grid items-baseline gap-x-8 gap-y-2 py-7 no-underline md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)_1.5rem]">
             <h3 class="decoration-gold decoration-1 underline-offset-8 group-hover:underline">{pick(lang, s.title)}</h3>
             <span class="text-[var(--color-text-muted)]">{pick(lang, s.summary)}</span>
@@ -142,13 +142,13 @@ const [, ptOwners, builders] = p.audience.items;
 
 <section style="padding-block:var(--section-space)">
   <div class="container-site">
-    <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
+    <div class="reveal mb-12 flex flex-wrap items-end justify-between gap-6">
       <h2 class="max-w-[22ch]">{p.process.title}</h2>
       <Button href={routeFor(lang, 'process')} variant="text">{p.process.link}</Button>
     </div>
     <ol class="grid gap-x-6 md:grid-cols-5">
       {p.process.steps.map((s, i) => (
-        <li class="grid grid-cols-[2.5rem_minmax(0,1fr)] border-t border-[var(--color-rule-strong)] py-5 md:block md:pt-5">
+        <li class="reveal grid grid-cols-[2.5rem_minmax(0,1fr)] border-t border-[var(--color-rule-strong)] py-5 md:block md:pt-5">
           <span class="font-[family-name:var(--font-display)] text-[1.6rem] text-gold-dark md:text-[2.6rem] md:leading-none" aria-hidden="true">{i + 1}</span>
           <div><h3 class="md:mt-6">{s.title}</h3>
           <p class="mt-2 text-[0.95rem] text-[var(--color-text-muted)]">{s.text}</p></div>
@@ -170,8 +170,8 @@ const [, ptOwners, builders] = p.audience.items;
   <div class="container-site grid md:grid-cols-2">
     {[[ptOwners, pt ? null : '/pt/', pt ? '' : 'Ver o site em português'], [builders, `${routeFor(lang, 'services')}#builders`, builders.link]].map(([it, href, txt]: any, i) => (
       <div class={`py-[clamp(3rem,6vw,5.5rem)] ${i ? 'border-t border-graphite md:border-l md:border-t-0 md:pl-14' : 'md:pr-14'}`}>
-        <h2 class="text-[length:clamp(1.9rem,1.4rem+1.6vw,2.8rem)]">{it.title}</h2>
-        <p class="mt-5 max-w-[46ch] text-mist">{it.text}</p>
+        <h2 class="reveal text-[length:clamp(1.9rem,1.4rem+1.6vw,2.8rem)]">{it.title}</h2>
+        <p class="reveal mt-5 max-w-[46ch] text-mist">{it.text}</p>
         {href && <p class="mt-5"><Button href={href} variant="text">{txt}</Button></p>}
       </div>
     ))}
@@ -181,8 +181,8 @@ const [, ptOwners, builders] = p.audience.items;
 <section class="grid lg:grid-cols-2">
   <Image src={band} alt="" widths={[640, 960, 1600]} sizes="(min-width: 1024px) 50vw, 100vw" class="aspect-[16/9] h-full w-full object-cover object-right lg:aspect-auto" />
   <div class="tone-alt px-[var(--gutter)] py-[clamp(4rem,9vw,8.5rem)] lg:px-20">
-    <h2>{p.start.title}</h2>
-    <p class="lead mt-6 max-w-[48ch]">{p.start.text}</p>
+    <h2 class="reveal">{p.start.title}</h2>
+    <p class="reveal lead mt-6 max-w-[48ch]">{p.start.text}</p>
     <p class="mt-9"><Button href={contact}>{t(lang, 'cta.requestQuote')}</Button></p>
   </div>
 </section>
