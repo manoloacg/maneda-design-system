@@ -1,7 +1,45 @@
 {
   "meta": {
-    "title": "What Will Your Home Cost to Build? | Maneda Design Studios",
-    "description": "Set the size, finish and state, and see a planning range for building a custom home, with a full breakdown of where the money goes."
+    "title": "Cost to Build a House Calculator by State ({year})",
+    "description": "Free calculator: set the size, finish and state to see what a custom home costs to build in {year}, and where the money goes. All 50 states. No sign-up."
+  },
+  "guide": {
+    "sizeTitle": "What it costs to build a house in Florida in {year}",
+    "sizeText": "In Central Florida, a 2,000 square foot house costs about {fl2000} to build with an upgraded finish, or {flRate} per square foot. That is the house alone. With a garage, porches, a typical lot, design, permits and a reserve for surprises, the whole project comes to about {fl2000All}, without the land.",
+    "sizeCaption": "House alone, Orlando area, by size and finish",
+    "sizeHead": "Size",
+    "stateTitle": "Cost to build a house by state",
+    "stateText": "The same 2,000 square foot house, with the same upgraded finish, costs about {lowCost} in {lowState} and about {highCost} in {highState}. Labor, codes, climate and freight explain most of the gap. The table compares the house alone.",
+    "stateOpen": "See all 50 states and Washington, DC",
+    "stateCaption": "House alone, 2,000 sq ft, upgraded finish",
+    "stateHead": ["State", "Per sq ft", "2,000 sq ft house"],
+    "faqTitle": "Questions people ask about building costs",
+    "faq": [
+      {
+        "q": "How much does it cost to build a house per square foot in Florida?",
+        "a": "In Central Florida, plan on {flStdRate} per square foot for a standard finish, {flRate} for an upgraded finish and {flCusRate} for a fully custom home of 2,000 square feet. Miami and southeast Florida usually run higher. These figures cover the house alone."
+      },
+      {
+        "q": "How much does it cost to build a 3,000 square foot house?",
+        "a": "In Central Florida, the house alone runs about {fl3000Std} with a standard finish and {fl3000} with an upgraded finish. The whole project, with garage, porches, lot work, design, permits and a reserve, comes to about {fl3000All} at the upgraded level, without the land."
+      },
+      {
+        "q": "What does the price per square foot leave out?",
+        "a": "Usually the land, clearing and fill, utility connections, the garage and porches, the pool, design and engineering, permits, impact fees and a reserve for surprises. Open Breakdown in the calculator to see each one for your home."
+      },
+      {
+        "q": "Which states cost the least and the most to build in?",
+        "a": "In this model, the lowest costs are in {lowStates}. The highest are in {highStates}. Costs inside a state vary widely, and big cities usually run higher."
+      },
+      {
+        "q": "How accurate is an online building cost calculator?",
+        "a": "It is a planning range, not a bid. It helps you decide whether a size and a finish fit your budget before you pay for drawings. A firm price comes from a builder who prices finished drawings for your lot."
+      },
+      {
+        "q": "What should I do after I have a range?",
+        "a": "Settle the lot, the size and the finish level that fit your budget, then start the design. Maneda Design Studios designs custom homes from Orlando, Florida, for projects across the United States."
+      }
+    ]
   },
   "hero": {
     "title": "What will your home cost to build?",

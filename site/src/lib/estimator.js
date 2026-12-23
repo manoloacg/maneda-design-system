@@ -36,20 +36,27 @@ export function calc(s) {
   return { rate, house, lines, total: [0, 1].map((i) => lines.reduce((t, l) => t + l[i], 0)) };
 }
 
-export function initEstimator(root) {
-  const $ = (i) => document.getElementById('bb-' + i);
-  const L = JSON.parse(document.getElementById('bb-text').textContent), pt = root.dataset.lang === 'pt', loc = pt ? 'pt-BR' : 'en-US';
-  const fill = (x, v) => x.replace(/\{(\w+)\}/g, (_, k) => v[k]);
-  const num = (n, d = 0) => n.toLocaleString(loc, { minimumFractionDigits: d, maximumFractionDigits: d });
+/** Number formats for a language: num, usd and rg (a low to high range). */
+export function formats(pt) {
+  const num = (n, d = 0) => n.toLocaleString(pt ? 'pt-BR' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   const usd = (n) => { const m = n >= 999500, v = m ? num(n / 1e6, 2) : num(n / 1000); return pt ? `US$ ${v} ${m ? 'mi' : 'mil'}` : `$${v}${m ? 'M' : 'K'}`; };
   const rg = (v) => {
     const a = usd(v[0]), b = usd(v[1]);
     if (!pt) return `${a} to ${b}`;
     return `${a.split(' ')[2] === b.split(' ')[2] ? a.replace(/ mil?$/, '') : a} a ${b.replace('US$ ', '')}`;
   };
+  return { num, usd, rg };
+}
+
+/** The home the page opens with. */
+export const DEF = { sf: 3000, fin: 1, out: 750, st: 'FL', fl: 'orange', lot: 'typ', pool: 'none', bud: 1000000 };
+
+export function initEstimator(root) {
+  const $ = (i) => document.getElementById('bb-' + i);
+  const L = JSON.parse(document.getElementById('bb-text').textContent), pt = root.dataset.lang === 'pt', { num, usd, rg } = formats(pt);
+  const fill = (x, v) => x.replace(/\{(\w+)\}/g, (_, k) => v[k]);
   const area = (n) => pt ? `${num(n)} pés² (${num(n * 0.092903)} m²)` : `${num(n)} sq ft`;
   const fin = (i) => L.finishes[i][0], low = (x) => x.toLowerCase();
-  const DEF = { sf: 3000, fin: 1, out: 750, st: 'FL', fl: 'orange', lot: 'typ', pool: 'none', bud: 1000000 };
   let s = { ...DEF };
   const place = () => s.st === 'FL' ? L.places[s.fl] + (pt ? '' : ', Florida') : ST[s.st][0];
 

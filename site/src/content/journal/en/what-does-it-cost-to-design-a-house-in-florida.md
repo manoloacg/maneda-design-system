@@ -44,7 +44,7 @@ This is where budgets usually go wrong. A design fee is not the cost of getting 
 - **Mechanical, electrical and plumbing engineering**, where the project or the jurisdiction requires it.
 - **A boundary or topographic survey**, and soils tests when the site calls for them. Early research tells you whether you need them.
 - **Permit fees and impact fees**, set by the city or county.
-- **Construction**, priced by your builder from the construction documents.
+- **Construction**, priced by your builder from the construction documents. For a planning range before that, use our [cost to build a house calculator](/build-budget/).
 
 Ask every designer for a written list of what their fee does not include. If they cannot give you one, the gaps will appear later, at a worse time.
 

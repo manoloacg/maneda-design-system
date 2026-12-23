@@ -1,0 +1,54 @@
+---
+/* Text under the build cost calculator, for readers and search engines. Every number is computed at build time
+   from content/build-budget.json, so the monthly price update refreshes it. Words are in content/estimator/ "guide". */
+import Section from './Section.astro';
+import Faq from './Faq.astro';
+import { fill } from '../i18n/utils';
+import { guide } from '../lib/estimatorGuide';
+interface Props { lang: 'en' | 'pt' }
+const { lang } = Astro.props;
+const { L, G, vars, sizes, states, faq } = guide(lang);
+---
+
+<div class="bbg">
+  <Section title={fill(G.sizeTitle, vars)} intro={fill(G.sizeText, vars)}>
+    <table>
+      <caption>{G.sizeCaption}</caption>
+      <thead><tr><th scope="col">{G.sizeHead}</th>{L.finishes.slice(0, 3).map((f) => <th scope="col">{f[0]}</th>)}</tr></thead>
+      <tbody>{sizes.map(([size, ...cells]) => <tr><th scope="row">{size}</th>{cells.map((c, i) => <td data-label={L.finishes[i][0]}>{c}</td>)}</tr>)}</tbody>
+    </table>
+  </Section>
+  <Section title={G.stateTitle} intro={fill(G.stateText, vars)}>
+    <details>
+      <summary>{G.stateOpen}</summary>
+      <table class="states">
+        <caption>{G.stateCaption}</caption>
+        <thead><tr>{G.stateHead.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>{states.map(([name, ...cells]) => <tr><th scope="row">{name}</th>{cells.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+      </table>
+    </details>
+  </Section>
+  <Section title={G.faqTitle}><Faq items={faq} /></Section>
+</div>
+
+<style is:global>
+  .bbg {
+    section { border-top: 1px solid var(--linen); }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    caption { padding-bottom: 0.75rem; text-align: left; font-size: 0.875rem; color: var(--slate); }
+    th, td { padding: 0.7rem 0.75rem 0.7rem 0; border-bottom: 1px solid var(--linen); text-align: right; font-weight: 400; white-space: nowrap; }
+    th:first-child { text-align: left; }
+    td:last-child, thead th:last-child { padding-right: 0; }
+    thead th { font-size: 0.875rem; font-weight: 500; border-color: var(--gold); }
+    tbody th { font-weight: 500; }
+    .states th:first-child { white-space: normal; }
+    details:has(.states) > summary { display: flex; align-items: center; justify-content: space-between; list-style: none; min-height: 50px; font-weight: 500; cursor: pointer; border-block: 1px solid var(--linen); }
+    details:has(.states) > summary::after { content: '+'; font-size: 1.5rem; font-weight: 400; line-height: 1; }
+    details:has(.states)[open] > summary::after { content: '\2212'; }
+    details:has(.states)[open] > summary { margin-bottom: 1.5rem; }
+    @media (max-width: 699px) {
+      .states { font-size: 0.875rem; th, td { padding-right: 0.5rem; white-space: normal; text-wrap: balance; } tr > :last-child { padding-right: 0; } }
+      table:not(.states) { thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; } tr, tbody, tbody th { display: block; } tbody tr { padding: 0.9rem 0; border-bottom: 1px solid var(--linen); } tbody th { padding: 0 0 0.3rem; border: 0; } td { display: flex; justify-content: space-between; padding: 0.25rem 0; border: 0; } td::before { content: attr(data-label); color: var(--slate); } }
+    }
+  }
+</style>

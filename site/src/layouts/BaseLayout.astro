@@ -30,7 +30,7 @@ const sharePath = Astro.url.pathname;
 const shareKey = (() => {
   const svc = sharePath.match(/^(?:\/pt)?\/(?:services|servicos)\/([^/]+)\/$/);
   if (svc) return `service-${englishSlug('services', svc[1])}`;
-  return (['services', 'work', 'process', 'about', 'contact'] as const).find((k) => routes[k][lang] === sharePath);
+  return (['services', 'work', 'process', 'estimator', 'about', 'contact'] as const).find((k) => routes[k][lang] === sharePath);
 })();
 const cardFile = shareKey ? `/images/share/${lang}-${shareKey}.png` : undefined;
 const image = imageProp ?? (cardFile && existsSync(`public${cardFile}`) ? cardFile : '/images/og-default.png');

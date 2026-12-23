@@ -1,7 +1,45 @@
 {
   "meta": {
-    "title": "Quanto Custa Construir a Sua Casa? | Maneda Design Studios",
-    "description": "Escolha o tamanho, o acabamento e o estado, e veja uma faixa de planejamento para construir a sua casa nos EUA, com o custo de cada parte."
+    "title": "Quanto Custa Construir uma Casa nos EUA? Calculadora {year}",
+    "description": "Calculadora gratuita em português: escolha tamanho, acabamento e estado e veja quanto custa construir uma casa nos Estados Unidos em {year}. Sem cadastro."
+  },
+  "guide": {
+    "sizeTitle": "Quanto custa construir uma casa na Flórida em {year}",
+    "sizeText": "Na Flórida Central, uma casa de 2.000 pés quadrados (186 m²) custa cerca de {fl2000} para construir com acabamento superior, ou {flRate} por pé quadrado. Isso é só a casa. Com garagem, varandas, um terreno típico, projeto, licenças e uma reserva para imprevistos, o total fica em cerca de {fl2000All}, sem o terreno.",
+    "sizeCaption": "Só a casa, região de Orlando, por tamanho e acabamento",
+    "sizeHead": "Tamanho",
+    "stateTitle": "Custo para construir uma casa por estado",
+    "stateText": "A mesma casa de 2.000 pés quadrados (186 m²), com o mesmo acabamento superior, vai de {lowCost} ({lowState}) a {highCost} ({highState}). Mão de obra, normas, clima e frete explicam a maior parte da diferença. A tabela compara só a casa.",
+    "stateOpen": "Ver os 50 estados e Washington, DC",
+    "stateCaption": "Só a casa, 2.000 pés² (186 m²), acabamento superior",
+    "stateHead": ["Estado", "Por pé²", "Casa de 186 m²"],
+    "faqTitle": "Perguntas frequentes sobre o custo da obra",
+    "faq": [
+      {
+        "q": "Quanto custa o metro quadrado de construção na Flórida?",
+        "a": "Na Flórida Central, uma casa de 186 m² custa cerca de {flStdM2} por metro quadrado no acabamento padrão, {flM2} no superior e {flCusM2} no sob medida. Nos Estados Unidos o preço é dado por pé quadrado: 1 m² equivale a 10,76 pés quadrados. Miami e o sudeste da Flórida costumam custar mais. Os valores cobrem só a casa."
+      },
+      {
+        "q": "Quanto custa construir uma casa de 3.000 pés quadrados (279 m²)?",
+        "a": "Na Flórida Central, só a casa fica em cerca de {fl3000Std} no acabamento padrão e {fl3000} no superior. O total, com garagem, varandas, preparo do terreno, projeto, licenças e reserva, fica em cerca de {fl3000All} no nível superior, sem o terreno."
+      },
+      {
+        "q": "O que o preço por pé quadrado deixa de fora?",
+        "a": "Em geral, o terreno, a limpeza e o aterro, as ligações de água, esgoto e energia, a garagem e as varandas, a piscina, o projeto e a engenharia, as licenças, as taxas de impacto e uma reserva para imprevistos. Abra Detalhes na calculadora para ver cada item da sua casa."
+      },
+      {
+        "q": "Em quais estados americanos é mais barato e mais caro construir?",
+        "a": "Neste modelo, os custos mais baixos estão em {lowStates}. Os mais altos estão em {highStates}. Os custos variam muito dentro de cada estado, e as cidades grandes costumam custar mais."
+      },
+      {
+        "q": "Uma calculadora de custo de obra é precisa?",
+        "a": "Ela dá uma faixa de planejamento, não uma proposta. Serve para decidir se o tamanho e o acabamento cabem no seu orçamento antes de pagar pelos desenhos. O valor firme vem de um construtor que orça os desenhos prontos para o seu terreno."
+      },
+      {
+        "q": "O que fazer depois de ter uma faixa de custo?",
+        "a": "Defina o terreno, o tamanho e o nível de acabamento que cabem no orçamento e comece o projeto. O Maneda Design Studios projeta casas sob medida a partir de Orlando, na Flórida, para todos os Estados Unidos, com atendimento em português."
+      }
+    ]
   },
   "hero": {
     "title": "Quanto vai custar construir a sua casa?",
