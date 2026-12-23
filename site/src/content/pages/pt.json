@@ -132,6 +132,12 @@
           "to": "what-does-it-cost-to-design-a-house-in-florida"
         },
         {
+          "q": "Quanto custa construir a casa?",
+          "a": "Escolha o tamanho, o acabamento e o estado, e veja uma faixa de planejamento com cada custo separado.",
+          "link": "Abrir o estimador de custo da obra",
+          "to": "estimator"
+        },
+        {
           "q": "E se a aprovação travar?",
           "a": "Conferimos os desenhos com o código de obras antes do envio e ajudamos a responder aos comentários que voltarem.",
           "link": "Ver nossa abordagem",

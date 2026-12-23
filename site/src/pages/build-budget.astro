@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EstimatorPage from '../components/EstimatorPage.astro';
+import copy from '../content/estimator/en.json';
+---
+
+<BaseLayout title={copy.meta.title} description={copy.meta.description}>
+  <EstimatorPage />
+</BaseLayout>

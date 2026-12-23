@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "title": "Quanto Custa Construir a Sua Casa? | Maneda Design Studios",
+    "description": "Escolha o tamanho, o acabamento e o estado, e veja uma faixa de planejamento para construir a sua casa nos EUA, com o custo de cada parte."
+  },
+  "hero": {
+    "title": "Quanto vai custar construir a sua casa?",
+    "intro": "Escolha o tamanho, o acabamento e o lugar. Você recebe uma faixa honesta para a casa e para tudo ao redor dela que as pessoas esquecem de orçar.",
+    "art": "Desenho de uma casa que muda com o tamanho e o acabamento escolhidos"
+  },
+  "house": "Só a casa",
+  "total": "Tudo, sem terreno",
+  "views": "Seções",
+  "tabs": {
+    "estimate": "Estimativa",
+    "breakdown": "Detalhes",
+    "budget": "Orçamento"
+  },
+  "size": "Área climatizada",
+  "finish": "Acabamento",
+  "under": "Garagem e varandas cobertas",
+  "none": "Nenhuma",
+  "state": "Estado",
+  "florida": "Onde na Flórida",
+  "lot": "O seu terreno",
+  "pool": "Piscina",
+  "copy": "Copiar estimativa",
+  "reset": "Recomeçar",
+  "copied": "Copiado. Cole em uma mensagem ou e-mail.",
+  "finishes": [
+    [
+      "Padrão",
+      "Forma simples, armários de linha, piso cerâmico ou vinílico, metais básicos."
+    ],
+    [
+      "Superior",
+      "Armários melhores, bancadas de pedra, pé-direito mais alto, janelas maiores."
+    ],
+    [
+      "Sob medida",
+      "Marcenaria sob medida, grandes vidros, materiais nobres em toda a casa."
+    ],
+    [
+      "Alto luxo",
+      "Pedra importada, estrutura complexa, eletrodomésticos de ponta, automação."
+    ]
+  ],
+  "lots": {
+    "ready": [
+      "Pronto",
+      "Limpo, com água, luz e esgoto na rua."
+    ],
+    "typ": [
+      "Típico",
+      "Precisa de limpeza, algum aterro e ligações de serviços."
+    ],
+    "hard": [
+      "Difícil",
+      "Baixo, úmido ou inclinado, com fundação elevada."
+    ]
+  },
+  "pools": {
+    "none": "Sem",
+    "std": "Padrão",
+    "cus": "Sob medida"
+  },
+  "places": {
+    "orange": "Condado de Orange, Orlando",
+    "osceola": "Condado de Osceola",
+    "seminole": "Condado de Seminole",
+    "lake": "Condado de Lake",
+    "polk": "Condado de Polk",
+    "volusia": "Condado de Volusia",
+    "brevard": "Condado de Brevard",
+    "tampa": "Região de Tampa",
+    "sw": "Sudoeste da Flórida",
+    "north": "Jacksonville e norte da Flórida",
+    "se": "Miami e sudeste da Flórida"
+  },
+  "tiersTitle": "A mesma casa em cada acabamento",
+  "rate": "Só a casa. Neste tamanho e lugar, este acabamento custa cerca de {a} a {b} por pé quadrado.",
+  "tiersNote": "O preço por pé quadrado costuma cobrir só a casa. O projeto todo soma a garagem, o terreno, o projeto, as taxas e uma reserva. Abra Detalhes para ver cada parte.",
+  "moneyTitle": "Para onde vai o dinheiro",
+  "lines": [
+    [
+      "A casa",
+      "{sf}, acabamento {finish}"
+    ],
+    [
+      "Garagem e varandas cobertas",
+      "{under} de área coberta"
+    ],
+    [
+      "Piscina",
+      "{pool}"
+    ],
+    [
+      "Preparação do terreno",
+      "Limpeza, aterro, sondagem, levantamento, ligações"
+    ],
+    [
+      "Projeto, engenharia, licença e taxas",
+      "Desenhos, estrutura, licença de construção, taxas de impacto"
+    ],
+    [
+      "Reserva para imprevistos",
+      "10 a 15 por cento da construção"
+    ]
+  ],
+  "whole": "Projeto todo",
+  "under1": "<1%",
+  "moneyNote": "As porcentagens usam o meio de cada faixa. Não inclui: terreno, juros do financiamento, paisagismo, móveis e cortinas.",
+  "movesTitle": "O que mais muda o seu total",
+  "adds": "mais {v}",
+  "saves": "menos {v}",
+  "moves": {
+    "finish": "Acabamento {a} em vez de {b}",
+    "more": "500 pés quadrados a mais",
+    "less": "500 pés quadrados a menos",
+    "addPool": "Incluir piscina sob medida",
+    "upPool": "Piscina sob medida em vez de padrão",
+    "lot": "Um terreno difícil"
+  },
+  "stagesTitle": "Dentro do custo da casa",
+  "stages": [
+    "Acabamentos internos",
+    "Hidráulica, elétrica e ar-condicionado",
+    "Estrutura",
+    "Acabamentos externos, janelas e telhado",
+    "Fundação",
+    "Etapas finais"
+  ],
+  "stagesNote": "Participação média no custo de construção da casa, segundo a pesquisa de 2024 da National Association of Home Builders. O preparo do terreno é contado à parte, acima.",
+  "budgetTitle": "O que o seu orçamento constrói",
+  "budgetLabel": "Orçamento do projeto todo, sem terreno",
+  "about": "Cerca de {v}",
+  "small": "Menos de {v}",
+  "budgetNote": "Com base no meio de cada faixa, usando o lugar, o terreno, a piscina, a garagem e as varandas da seção Estimativa.",
+  "howTitle": "Como funciona e de onde vêm os números",
+  "how": [
+    "Esta é uma faixa de planejamento, não uma proposta. Só um construtor, com os desenhos prontos, pode dar um valor firme. Os preços foram levantados em dezembro de 2026.",
+    "Todo mês eles são ajustados pelo índice de preços de construção de casas novas do Census Bureau. Última leitura: {month}.",
+    "Os níveis de acabamento vêm de faixas publicadas em 2026 por construtores e guias de custo da Flórida. O nível alto luxo tem menos fontes, então use-o como referência aproximada.",
+    "Os outros estados são ajustados a partir da Flórida pela média de guias de preço de 2026 que comparam estados, dos <a href=\"https://eyeonhousing.org/2025/10/square-foot-prices-moderate-in-2024/\">preços de contrato de casas sob medida por região</a>, do Census Bureau, e dos <a href=\"https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download\">fatores de custo por estado</a> publicados pelo U.S. Army Corps of Engineers em agosto de 2026. Os custos variam muito dentro de um estado, e as cidades grandes costumam ser mais caras.",
+    "Casas menores custam mais por pé quadrado, porque a cozinha e os banheiros se dividem em menos área. O tamanho desse ajuste é estimativa nossa.",
+    "Na Flórida, as taxas incluem as taxas de impacto do condado, da <a href=\"https://www.orangecountyfl.net/Portals/0/Library/Permitting-Licensing/docs/Impact%20Fee%20Brochure.pdf\">tabela do condado de Orange</a> e de totais típicos de 2026 nos demais. Nos outros estados, partem de uma <a href=\"https://www.impactfees.com/publications%20pdf/2019survey.pdf\">pesquisa nacional de 2019</a> corrigida pela inflação, ou de uma média nacional. Muitas cidades não cobram taxa de impacto, então consulte o departamento de construção local.",
+    "Os valores de terreno, piscina, garagem e varandas partem de preços da Flórida e mudam com o estado. Porões não estão incluídos. A verba de projeto e engenharia serve para planejamento. Cada projeto do Maneda recebe um honorário próprio, por escrito."
+  ],
+  "cta": {
+    "title": "Traga esta faixa para uma conversa.",
+    "text": "O orçamento é um ponto de partida. A casa nasce de como a sua família vive. Conte sobre o terreno, o tamanho e o prazo, e diremos qual é o próximo passo."
+  },
+  "copyHead": "Orçamento da obra, apenas faixa de planejamento",
+  "copyTotal": "Projeto todo, sem terreno"
+}

@@ -132,6 +132,12 @@
           "to": "what-does-it-cost-to-design-a-house-in-florida"
         },
         {
+          "q": "What will the house cost to build?",
+          "a": "Set the size, the finish and the state, and see a planning range with each cost laid out.",
+          "link": "Open the build cost estimator",
+          "to": "estimator"
+        },
+        {
           "q": "What if the permit gets stuck?",
           "a": "We check the drawings against the building code before they are submitted, and we help answer the comments that come back.",
           "link": "See our approach",

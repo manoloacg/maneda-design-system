@@ -8475,6 +8475,12 @@
                   "required": false
                 },
                 {
+                  "label": "Estimator",
+                  "name": "estimator",
+                  "widget": "string",
+                  "required": false
+                },
+                {
                   "label": "About",
                   "name": "about",
                   "widget": "string",
@@ -8860,6 +8866,12 @@
                 {
                   "label": "Process",
                   "name": "process",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "label": "Estimator",
+                  "name": "estimator",
                   "widget": "string",
                   "required": false
                 },
