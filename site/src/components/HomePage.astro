@@ -49,7 +49,8 @@ const [, ptOwners, builders] = p.audience.items;
   <div class="container-site grid gap-x-12 gap-y-6 pb-16 pt-6 lg:grid-cols-12 lg:pb-20 lg:pt-8">
     <h1 class="lg:col-span-7">
       <span class="mb-4 block font-[family-name:var(--font-body)] text-base font-normal leading-normal text-[var(--color-text-muted)]">{x.kind}</span>
-      {t(lang, 'home.headline')}
+      {/* A word between *asterisks* in the headline is set in italic. */}
+      {t(lang, 'home.headline').split('*').map((part, i) => (i % 2 ? <em>{part}</em> : part))}
     </h1>
     <div class="lg:col-span-5 lg:pt-10">
       <p class="mb-4 font-[family-name:var(--font-display)] text-[1.6rem] italic leading-snug">{t(lang, 'home.tagline')}</p>
