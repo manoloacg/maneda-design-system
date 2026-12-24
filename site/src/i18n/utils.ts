@@ -15,6 +15,7 @@ export const routes = {
   services: { en: '/services/', pt: '/pt/servicos/' },
   work: { en: '/work/', pt: '/pt/trabalhos/' },
   process: { en: '/process/', pt: '/pt/processo/' },
+  estimator: { en: '/build-budget/', pt: '/pt/custo-da-obra/' },
   about: { en: '/about/', pt: '/pt/sobre/' },
   contact: { en: '/contact/', pt: '/pt/contato/' },
   journal: { en: '/journal/', pt: '/pt/artigos/' },

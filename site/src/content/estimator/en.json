@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "title": "Cost to Build a House Calculator by State ({year})",
+    "description": "Free calculator: set the size, finish and state to see what a custom home costs to build in {year}, and where the money goes. All 50 states. No sign-up."
+  },
+  "guide": {
+    "sizeTitle": "What it costs to build a house in Florida in {year}",
+    "sizeText": "In Central Florida, a 2,000 square foot house costs about {fl2000} to build with an upgraded finish, or {flRate} per square foot. That is the house alone. With a garage, porches, a typical lot, design, permits and a reserve for surprises, the whole project comes to about {fl2000All}, without the land.",
+    "sizeCaption": "House alone, Orlando area, by size and finish",
+    "sizeHead": "Size",
+    "stateTitle": "Cost to build a house by state",
+    "stateText": "The same 2,000 square foot house, with the same upgraded finish, costs about {lowCost} in {lowState} and about {highCost} in {highState}. Labor, codes, climate and freight explain most of the gap. The table compares the house alone.",
+    "stateOpen": "See all 50 states and Washington, DC",
+    "stateCaption": "House alone, 2,000 sq ft, upgraded finish",
+    "stateHead": ["State", "Per sq ft", "2,000 sq ft house"],
+    "faqTitle": "Questions people ask about building costs",
+    "faq": [
+      {
+        "q": "How much does it cost to build a house per square foot in Florida?",
+        "a": "In Central Florida, plan on {flStdRate} per square foot for a standard finish, {flRate} for an upgraded finish and {flCusRate} for a fully custom home of 2,000 square feet. Miami and southeast Florida usually run higher. These figures cover the house alone."
+      },
+      {
+        "q": "How much does it cost to build a 3,000 square foot house?",
+        "a": "In Central Florida, the house alone runs about {fl3000Std} with a standard finish and {fl3000} with an upgraded finish. The whole project, with garage, porches, lot work, design, permits and a reserve, comes to about {fl3000All} at the upgraded level, without the land."
+      },
+      {
+        "q": "What does the price per square foot leave out?",
+        "a": "Usually the land, clearing and fill, utility connections, the garage and porches, the pool, design and engineering, permits, impact fees and a reserve for surprises. Open Breakdown in the calculator to see each one for your home."
+      },
+      {
+        "q": "Which states cost the least and the most to build in?",
+        "a": "In this model, the lowest costs are in {lowStates}. The highest are in {highStates}. Costs inside a state vary widely, and big cities usually run higher."
+      },
+      {
+        "q": "How accurate is an online building cost calculator?",
+        "a": "It is a planning range, not a bid. It helps you decide whether a size and a finish fit your budget before you pay for drawings. A firm price comes from a builder who prices finished drawings for your lot."
+      },
+      {
+        "q": "What should I do after I have a range?",
+        "a": "Settle the lot, the size and the finish level that fit your budget, then start the design. Maneda Design Studios designs custom homes from Orlando, Florida, for projects across the United States."
+      }
+    ]
+  },
+  "hero": {
+    "title": "What will your home cost to build?",
+    "intro": "Set the size, the finish and the place. You get an honest range for the house, and for everything around it that people forget to budget.",
+    "art": "Drawing of a house that changes with the size and finish you choose"
+  },
+  "house": "House alone",
+  "total": "Whole project, no land",
+  "views": "Views",
+  "tabs": {
+    "estimate": "Estimate",
+    "breakdown": "Breakdown",
+    "budget": "My budget"
+  },
+  "size": "Size, air-conditioned",
+  "finish": "Finish",
+  "under": "Garage and covered porches",
+  "none": "None",
+  "state": "State",
+  "florida": "Where in Florida",
+  "lot": "Your lot",
+  "pool": "Pool",
+  "copy": "Copy my estimate",
+  "reset": "Start over",
+  "copied": "Copied. Paste it into a message or an email.",
+  "finishes": [
+    [
+      "Standard",
+      "Simple shape, stock cabinets, tile or vinyl floors, basic fixtures."
+    ],
+    [
+      "Upgraded",
+      "Better cabinets, stone counters, taller ceilings, larger windows."
+    ],
+    [
+      "Fully custom",
+      "Custom cabinetry, large glass, premium materials throughout."
+    ],
+    [
+      "Estate",
+      "Imported stone, complex structure, top appliances, smart home."
+    ]
+  ],
+  "lots": {
+    "ready": [
+      "Ready",
+      "Cleared, with utilities at the street."
+    ],
+    "typ": [
+      "Typical",
+      "Needs clearing, some fill and utility connections."
+    ],
+    "hard": [
+      "Difficult",
+      "Low, wet or sloped, and the foundation has to be raised."
+    ]
+  },
+  "pools": {
+    "none": "None",
+    "std": "Standard",
+    "cus": "Custom"
+  },
+  "places": {
+    "orange": "Orange County, Orlando",
+    "osceola": "Osceola County",
+    "seminole": "Seminole County",
+    "lake": "Lake County",
+    "polk": "Polk County",
+    "volusia": "Volusia County",
+    "brevard": "Brevard County",
+    "tampa": "Tampa Bay",
+    "sw": "Southwest Florida",
+    "north": "Jacksonville and north Florida",
+    "se": "Miami and southeast Florida"
+  },
+  "tiersTitle": "The same house at each finish",
+  "rate": "House only. At this size and place, this finish runs about {a} to {b} per square foot.",
+  "tiersNote": "Price per square foot usually covers the house alone. The whole project adds the garage, the lot, design, fees and a reserve. Open Breakdown to see each one.",
+  "moneyTitle": "Where the money goes",
+  "lines": [
+    [
+      "The house",
+      "{sf}, {finish} finish"
+    ],
+    [
+      "Garage and covered porches",
+      "{under} under roof"
+    ],
+    [
+      "Pool",
+      "{pool}"
+    ],
+    [
+      "Preparing the lot",
+      "Clearing, fill, soil test, survey, utilities"
+    ],
+    [
+      "Design, engineering, permits and fees",
+      "Drawings, structure, building permit, local impact fees"
+    ],
+    [
+      "Reserve for surprises",
+      "10 to 15 percent of construction"
+    ]
+  ],
+  "whole": "Whole project",
+  "under1": "under 1%",
+  "moneyNote": "Percentages use the middle of each range. Not included: land, loan interest, landscaping, furniture and window coverings.",
+  "movesTitle": "What moves your total the most",
+  "adds": "adds about {v}",
+  "saves": "saves about {v}",
+  "moves": {
+    "finish": "{a} finish instead of {b}",
+    "more": "500 more square feet",
+    "less": "500 fewer square feet",
+    "addPool": "Add a custom pool",
+    "upPool": "Custom pool instead of standard",
+    "lot": "A difficult lot"
+  },
+  "stagesTitle": "Inside the house itself",
+  "stages": [
+    "Interior finishes",
+    "Plumbing, electrical and air conditioning",
+    "Framing",
+    "Exterior finishes, windows and roof",
+    "Foundation",
+    "Final steps"
+  ],
+  "stagesNote": "Average share of house construction cost, from the National Association of Home Builders 2024 survey. Lot work is counted separately above.",
+  "budgetTitle": "What your budget builds",
+  "budgetLabel": "Whole project budget, without land",
+  "about": "About {v}",
+  "small": "Under {v}",
+  "budgetNote": "Based on the middle of each range, with the place, lot, pool, garage and porches from the Estimate tab.",
+  "howTitle": "How this works and where the numbers come from",
+  "how": [
+    "This is a planning range, not a bid. Only a builder pricing finished drawings can give you a firm number. Prices were gathered in December 2026.",
+    "Every month they are adjusted with the Census Bureau's construction price index for new single-family houses. Latest reading: {month}.",
+    "Finish levels come from price ranges published in 2026 by Florida builders and cost guides. The estate level rests on fewer sources, so treat it as a rough guide.",
+    "Other states are adjusted from Florida by averaging published 2026 price guides that compare states, <a href=\"https://eyeonhousing.org/2025/10/square-foot-prices-moderate-in-2024/\">custom home contract prices by region</a> from the Census Bureau, and the <a href=\"https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download\">state construction cost factors</a> the U.S. Army Corps of Engineers published in August 2026. Costs inside a state vary widely, and big cities usually run higher.",
+    "Smaller homes cost more per square foot, because a kitchen and baths are spread over less space. The size of that adjustment is our estimate.",
+    "In Florida, fees include county impact fees, from the <a href=\"https://www.orangecountyfl.net/Portals/0/Library/Permitting-Licensing/docs/Impact%20Fee%20Brochure.pdf\">Orange County schedule</a> and typical 2026 totals elsewhere. In other states they start from a <a href=\"https://www.impactfees.com/publications%20pdf/2019survey.pdf\">2019 national survey</a> raised for inflation, or a national average. Many towns charge no impact fee at all, so ask your local building office.",
+    "Lot work, pool, garage and porch allowances start from Florida prices and move with the state. Basements are not included. The design and engineering allowance is for planning. Every Maneda project gets its own written fee."
+  ],
+  "cta": {
+    "title": "Bring this range to a conversation.",
+    "text": "A budget is a starting point. The home comes from how your family lives. Tell us about your lot, your size and your timeline, and we will tell you the next step."
+  },
+  "copyHead": "Home build budget, planning range only",
+  "copyTotal": "Whole project, without land"
+}

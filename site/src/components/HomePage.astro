@@ -39,7 +39,7 @@ const x = {
 };
 const [main, ...others] = services.services; // the complete custom home leads
 const stepHref = (to: string) =>
-  to === 'process' || to === 'about' ? routeFor(lang, to) : detailPath(lang, to === 'site-analysis' ? 'services' : 'journal', to);
+  to === 'process' || to === 'about' || to === 'estimator' ? routeFor(lang, to) : detailPath(lang, to === 'site-analysis' ? 'services' : 'journal', to);
 const [, ptOwners, builders] = p.audience.items;
 ---
 

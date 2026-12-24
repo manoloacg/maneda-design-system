@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EstimatorPage from '../../components/EstimatorPage.astro';
+import { calculatorSchema, estimatorMeta, guide } from '../../lib/estimatorGuide';
+import { faqSchema } from '../../lib/schema';
+const meta = estimatorMeta('pt');
+---
+
+<BaseLayout title={meta.title} description={meta.description} schema={[calculatorSchema('pt'), faqSchema(guide('pt').faq)]}>
+  <EstimatorPage />
+</BaseLayout>

@@ -79,6 +79,10 @@ const svc = sectionDates('src/content/services.json', (j) => Object.fromEntries(
 for (const [k, v] of Object.entries(svc)) result[`services.json:${k}`] = v;
 const pricing = lastCommit('src/content/pricing.json');
 if (pricing) result['pricing.json'] = pricing;
+for (const lang of ['en', 'pt']) {
+  const d = [`src/content/estimator/${lang}.json`, 'src/content/build-budget.json'].map(lastCommit).filter(Boolean).sort().at(-1);
+  if (d) result[`page:${lang}:estimator`] = d;
+}
 for (const folder of ['projects', 'journal']) {
   for (const lang of ['en', 'pt']) {
     const dir = `src/content/${folder}/${lang}`;

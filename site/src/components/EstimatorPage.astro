@@ -1,0 +1,149 @@
+---
+/* Build budget: a planning range for building a home. Prices in content/build-budget.json, text in content/estimator/. */
+import Button from './Button.astro';
+import Section from './Section.astro';
+import EstimatorGuide from './EstimatorGuide.astro';
+import data from '../content/build-budget.json';
+import en from '../content/estimator/en.json';
+import pt from '../content/estimator/pt.json';
+import { calc, DEF, formats } from '../lib/estimator.js';
+import { fill, getLang, routeFor, t } from '../i18n/utils';
+const lang = getLang(Astro.url.pathname);
+const L = lang === 'pt' ? pt : en;
+const month = new Date(data.index.latestMonth + '-15T12:00:00Z').toLocaleDateString(lang === 'pt' ? 'pt-BR' : 'en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+// The opening numbers are in the page itself, so they show before the script runs.
+const first = calc(DEF), { rg } = formats(lang === 'pt');
+const { guide: _guide, ...text } = L;
+const tabs = ['estimate', 'breakdown', 'budget'] as const;
+---
+
+<div class="bb" id="bb" data-lang={lang}>
+  <section class="top">
+    <div class="container-site">
+      <h1>{L.hero.title}</h1>
+      <p class="lead">{L.hero.intro}</p>
+    </div>
+    <svg id="bb-art" role="img" aria-label={L.hero.art}></svg>
+  </section>
+  <div class="bar" id="bb-bar">
+    <div class="container-site">
+      <dl>
+        <div><dt>{L.house}</dt><dd id="bb-house">{rg(first.house)}</dd></div>
+        <div><dt>{L.total}</dt><dd id="bb-total">{rg(first.total)}</dd></div>
+      </dl>
+      <div class="tabs" role="tablist" aria-label={L.views}>
+        {tabs.map((k) => <button type="button" role="tab" id={`bb-t-${k}`} aria-controls={`bb-${k}`} aria-selected={String(k === 'estimate')}>{L.tabs[k]}</button>)}
+      </div>
+    </div>
+  </div>
+  <div class="container-site body">
+    <div id="bb-ctl">
+      <div class="s"><label for="bb-sf"><span>{L.size}</span><output id="bb-v-sf" for="bb-sf"></output></label><input type="range" id="bb-sf" min="1000" max="8000" step="100" value="3000" /></div>
+      <div class="s"><label for="bb-fin"><span>{L.finish}</span><output id="bb-v-fin" for="bb-fin"></output></label><small id="bb-n-fin"></small><input type="range" id="bb-fin" min="0" max="3" step="1" value="1" /></div>
+      <div class="s"><label for="bb-out"><span>{L.under}</span><output id="bb-v-out" for="bb-out"></output></label><input type="range" id="bb-out" min="0" max="2500" step="50" value="750" /></div>
+      <div class="s"><label for="bb-st">{L.state}</label><select id="bb-st">{Object.entries(data.states).map(([k, v]) => <option value={k} selected={k === 'FL'}>{v[0]}</option>)}</select></div>
+      <div class="s" id="bb-flw"><label for="bb-fl">{L.florida}</label><select id="bb-fl">{Object.entries(L.places).map(([k, v]) => <option value={k}>{v}</option>)}</select></div>
+      <div class="s"><span class="lab">{L.lot}</span><div class="seg" id="bb-lot" role="group" aria-label={L.lot}>{Object.entries(L.lots).map(([k, v]) => <button type="button" data-k={k}>{v[0]}</button>)}</div><small id="bb-n-lot"></small></div>
+      <div class="s"><span class="lab">{L.pool}</span><div class="seg" id="bb-pool" role="group" aria-label={L.pool}>{Object.entries(L.pools).map(([k, v]) => <button type="button" data-k={k}>{v}</button>)}</div></div>
+      <div class="acts"><Button variant="secondary" id="bb-copy">{L.copy}</Button><Button variant="text" id="bb-reset">{L.reset}</Button></div>
+      <p class="note" id="bb-msg" role="status"></p>
+    </div>
+    <div>
+      <div role="tabpanel" id="bb-estimate" aria-labelledby="bb-t-estimate">
+        <h2>{L.tiersTitle}</h2>
+        <div id="bb-tiers"></div>
+        <p class="note" id="bb-rate"></p>
+        <p class="note">{L.tiersNote}</p>
+      </div>
+      <div role="tabpanel" id="bb-breakdown" aria-labelledby="bb-t-breakdown" hidden>
+        <h2>{L.moneyTitle}</h2>
+        <p class="note first" id="bb-sel"></p>
+        <div class="mix" id="bb-mix" aria-hidden="true"></div>
+        <div id="bb-lines"></div>
+        <p class="note">{L.moneyNote}</p>
+        <h2>{L.movesTitle}</h2>
+        <div id="bb-moves"></div>
+        <h2>{L.stagesTitle}</h2>
+        <div id="bb-stages"></div>
+        <p class="note">{L.stagesNote}</p>
+      </div>
+      <div role="tabpanel" id="bb-budget" aria-labelledby="bb-t-budget" hidden>
+        <h2>{L.budgetTitle}</h2>
+        <div class="s"><label for="bb-bud"><span>{L.budgetLabel}</span><output id="bb-v-bud" for="bb-bud"></output></label><input type="range" id="bb-bud" min="300000" max="4000000" step="25000" value="1000000" /></div>
+        <div id="bb-rev"></div>
+        <p class="note">{L.budgetNote}</p>
+      </div>
+      <details>
+        <summary>{L.howTitle}</summary>
+        {L.how.map((p) => <p class="note" set:html={fill(p, { month })} />)}
+      </details>
+    </div>
+  </div>
+</div>
+
+<EstimatorGuide lang={lang} />
+
+<Section title={L.cta.title} intro={L.cta.text}>
+  <Button href={routeFor(lang, 'contact')}>{t(lang, 'cta.requestQuote')}</Button>
+</Section>
+
+<script is:inline type="application/json" id="bb-text" set:html={JSON.stringify(text).replace(/</g, '\\u003c')} />
+<script>
+  import { initEstimator } from '../lib/estimator.js';
+  initEstimator(document.getElementById('bb'));
+</script>
+
+<style is:global>
+  .bb {
+    --fillbar: #D4BC9E;
+    .top { padding-top: clamp(2.5rem, 5vw, 5rem); }
+    .top h1 { font-size: clamp(2.5rem, 1.7rem + 3.4vw, 4.5rem); max-width: 18ch; }
+    .top .lead { margin-top: 1.25rem; max-width: 56ch; }
+    #bb-art { width: 100%; margin-top: 0.5rem; }
+    .bar { background: var(--color-bg); position: sticky; top: var(--header-h); z-index: 20; padding-top: 0.6rem; border-bottom: 2px solid var(--gold); }
+    .bar dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    @media (max-width: 599px) { .bar dl { grid-template-columns: auto auto; justify-content: space-between; } &[data-lang='pt'] .bar dd { font-size: min(0.95rem, 3.7vw); } }
+    .bar dt { font-size: 0.8125rem; line-height: 1.4; color: var(--slate); }
+    .bar dd { font-size: clamp(0.95rem, 4.1vw, 2rem); font-weight: 500; line-height: 1.25; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .tabs { display: flex; margin-left: -0.875rem; }
+    .tabs button { min-height: var(--tap); padding: 0 0.875rem; font-weight: 500; font-size: 0.9375rem; color: var(--slate); border-bottom: 3px solid transparent; cursor: pointer; }
+    .tabs button[aria-selected='true'] { color: var(--obsidian); border-color: #7d6340; }
+    .body { display: grid; gap: 2.5rem; padding-block: 2rem 4rem; }
+    .body > *, .r span, .s { min-width: 0; }
+    h2 { font-size: clamp(1.8rem, 1.5rem + 1.2vw, 2.4rem); margin-bottom: 0.75rem; }
+    #bb-breakdown h2:not(:first-child) { margin-top: 3rem; }
+    #bb-ctl:not([data-tab='estimate']) { display: none; }
+    @media (min-width: 900px) {
+      .body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; }
+      #bb-ctl:not([data-tab='estimate']) { display: block; }
+    }
+    .s { padding: 0.5rem 0; }
+    .s label, .lab { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; font-weight: 500; }
+    .s output { text-align: right; font-variant-numeric: tabular-nums; }
+    .s small, .r small { display: block; font-size: 0.875rem; color: var(--slate); }
+    #bb-n-lot { margin-top: 0.4rem; }
+    input[type='range'] { width: 100%; height: 44px; accent-color: #7d6340; cursor: pointer; touch-action: pan-y; }
+    select { width: 100%; height: 48px; margin-top: 0.25rem; padding: 0 0.625rem; font-size: 1rem; background: #fff; border: 1px solid var(--mist); }
+    .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin-top: 0.4rem; border: 1px solid var(--mist); background: #fff; }
+    .seg button { min-height: 46px; padding: 0.25rem; font-size: 0.875rem; font-weight: 500; line-height: 1.2; cursor: pointer; }
+    .seg button + button { border-left: 1px solid var(--mist); }
+    .seg button[aria-pressed='true'] { background: #7d6340; color: #fff; }
+    .acts { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1rem; }
+    .r { padding: 0.65rem 0; border-bottom: 1px solid var(--linen); }
+    .r > span { display: flex; justify-content: space-between; gap: 0.75rem; }
+    .r > span > span { flex: 1; }
+    .r b { font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .r.sum { border: 0; font-size: clamp(1rem, 4.4vw, 1.2rem); }
+    .r .t { display: block; position: relative; height: 14px; margin-top: 0.45rem; background: var(--linen); }
+    .t i { position: absolute; inset-block: 0; background: var(--fillbar); }
+    .on .t i { background: #7d6340; }
+    .mix { display: flex; height: 44px; margin-bottom: 0.5rem; }
+    .mix i { border-right: 2px solid var(--warm-white); }
+    .k { display: inline-block; width: 12px; height: 12px; margin-right: 0.55rem; }
+    .c0 { background: #7d6340; } .c1 { background: var(--slate); } .c2 { background: #3f8490; } .c3 { background: #9a6a45; } .c4 { background: #56614a; } .c5 { background: var(--mist); }
+    .note { margin-top: 0.75rem; max-width: 68ch; font-size: 0.875rem; color: var(--slate); }
+    .note.first { margin: 0 0 0.75rem; }
+    details { margin-top: 2.5rem; border-top: 1px solid var(--linen); }
+    summary { display: flex; align-items: center; min-height: 50px; font-weight: 500; cursor: pointer; }
+  }
+</style>

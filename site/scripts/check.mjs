@@ -55,7 +55,7 @@ const shape = (v, path = '', out = []) => {
   else out.push(path);
   return out;
 };
-for (const [a, b] of [['src/i18n/en.json', 'src/i18n/pt.json'], ['src/content/pages/en.json', 'src/content/pages/pt.json']]) {
+for (const [a, b] of [['src/i18n/en.json', 'src/i18n/pt.json'], ['src/content/pages/en.json', 'src/content/pages/pt.json'], ['src/content/estimator/en.json', 'src/content/estimator/pt.json']]) {
   const A = shape(JSON.parse(readFileSync(a, 'utf8'))), B = shape(JSON.parse(readFileSync(b, 'utf8')));
   A.filter((k) => !B.includes(k)).forEach((k) => fail(`missing in PT: ${k}`));
   B.filter((k) => !A.includes(k)).forEach((k) => fail(`missing in EN: ${k}`));

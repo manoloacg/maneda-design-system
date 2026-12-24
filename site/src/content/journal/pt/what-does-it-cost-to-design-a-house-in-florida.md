@@ -44,7 +44,7 @@ Nenhum método é certo para todo projeto. O que importa é saber qual você est
 - **Engenharia de instalações mecânicas, elétricas e hidráulicas**, quando o projeto ou a jurisdição exigem.
 - **Levantamento de divisas ou topográfico**, e sondagem do solo quando o terreno pede. A pesquisa inicial diz se você vai precisar deles.
 - **Taxas de licença e taxas de impacto**, definidas pela cidade ou pelo condado.
-- **A obra**, orçada pelo seu construtor a partir do projeto executivo.
+- **A obra**, orçada pelo seu construtor a partir do projeto executivo. Para uma faixa de planejamento antes disso, use a nossa [calculadora de custo para construir uma casa](/pt/custo-da-obra/).
 
 Peça a todo projetista uma lista por escrito do que os honorários não incluem. Se ele não conseguir entregar, as lacunas vão aparecer depois, no pior momento.
 

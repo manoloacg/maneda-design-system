@@ -30,7 +30,7 @@ const sharePath = Astro.url.pathname;
 const shareKey = (() => {
   const svc = sharePath.match(/^(?:\/pt)?\/(?:services|servicos)\/([^/]+)\/$/);
   if (svc) return `service-${englishSlug('services', svc[1])}`;
-  return (['services', 'work', 'process', 'about', 'contact'] as const).find((k) => routes[k][lang] === sharePath);
+  return (['services', 'work', 'process', 'estimator', 'about', 'contact'] as const).find((k) => routes[k][lang] === sharePath);
 })();
 const cardFile = shareKey ? `/images/share/${lang}-${shareKey}.png` : undefined;
 const image = imageProp ?? (cardFile && existsSync(`public${cardFile}`) ? cardFile : '/images/og-default.png');
@@ -48,7 +48,7 @@ const thanksPage = path === routes.thankYou[lang];
 const og = { en: 'en_US', pt: 'pt_BR' } as const;
 
 // Structured data added to every page: the site entry on the home page, a breadcrumb trail elsewhere.
-const navKeys = ['services', 'work', 'process', 'about', 'contact', 'journal', 'resources'] as const;
+const navKeys = ['services', 'work', 'process', 'estimator', 'about', 'contact', 'journal', 'resources'] as const;
 const skipCrumbs = ['/404/', '/contact/thank-you/', '/pt/contato/obrigado/', '/resources/thank-you/', '/pt/recursos/obrigado/'];
 const homePath = routes.home[lang];
 const auto: object[] = [];

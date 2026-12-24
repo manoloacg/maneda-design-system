@@ -3,7 +3,8 @@ import Button from './Button.astro';
 import LangSwitcher from './LangSwitcher.astro';
 import { getLang, routeFor, t } from '../i18n/utils';
 const lang = getLang(Astro.url.pathname);
-const items = ['services', 'work', 'process', 'about', 'contact'] as const;
+const items = ['services', 'work', 'process', 'estimator', 'about', 'contact'] as const;
+// The wide menu has room for the build cost page only from 1536px. Phones, the footer and the home page always link to it.
 const here = Astro.url.pathname;
 const link = 'inline-flex min-h-[var(--tap)] min-w-[var(--tap)] items-center text-[0.8rem] font-medium uppercase tracking-[0.18em] no-underline hover:underline decoration-gold underline-offset-[0.5em]';
 ---
@@ -17,7 +18,7 @@ const link = 'inline-flex min-h-[var(--tap)] min-w-[var(--tap)] items-center tex
     <nav id="site-nav" aria-label={t(lang, 'nav.primary')} class="hidden items-center gap-8 xl:flex">
       {
         items.map((key) => (
-          <a href={routeFor(lang, key)} class={link} aria-current={here.startsWith(routeFor(lang, key)) ? 'page' : undefined}>
+          <a href={routeFor(lang, key)} class={`${link} ${key === 'estimator' ? '!hidden 2xl:!inline-flex' : ''}`} aria-current={here.startsWith(routeFor(lang, key)) ? 'page' : undefined}>
             {t(lang, `nav.${key}`)}
           </a>
         ))
